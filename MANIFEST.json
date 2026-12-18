@@ -1,0 +1,102 @@
+{
+  "package": "BKind Quiz Hub — The Quiz Garden",
+  "quiz_count": 12,
+  "quizzes": [
+    {
+      "file": "quiz-01-tubuhku-lagi-berubah.html",
+      "title": "Tubuhku Lagi Berubah",
+      "source": "Teks yang ditempel (1)(20261218-161832).txt",
+      "bytes": 14617,
+      "sha256": "fa269096bee998885ff38abdce144f0b77c6064e9e559e1a5d1c4841eb31bd82",
+      "category": "Mengenal Diri"
+    },
+    {
+      "file": "quiz-02-penerimaan-diri.html",
+      "title": "Penerimaan Diri",
+      "source": "Teks yang ditempel (1)(20261218-161853).txt",
+      "bytes": 20034,
+      "sha256": "a05a3089dfab17f124e8fede5d63cb98a964f329891a5b550f331b514bcc3d91",
+      "category": "Mengenal Diri"
+    },
+    {
+      "file": "quiz-03-sehat-itu-keren.html",
+      "title": "Sehat Itu Keren!",
+      "source": "Teks yang ditempel (1)(20261218-161912).txt",
+      "bytes": 16626,
+      "sha256": "4a5eecb8c4d35f381a234a3daafc89a57f1e882ead9881a8653a4e146ab18338",
+      "category": "Kesehatan & Kebiasaan"
+    },
+    {
+      "file": "quiz-04-jadi-teman-keren.html",
+      "title": "Jadi Teman Keren",
+      "source": "Teks yang ditempel (1)(20261218-161937).txt",
+      "bytes": 16978,
+      "sha256": "50598b9f550de6bc872f86735caee403e01090f99cd67dda547a776e04046f3b",
+      "category": "Sosial & Emosional"
+    },
+    {
+      "file": "quiz-05-kenali-karakter-teman.html",
+      "title": "Kenali Karakter Teman",
+      "source": "Teks yang ditempel (1)(20261218-162004).txt",
+      "bytes": 16031,
+      "sha256": "9d52bd8532efa3856b5c75fac3912897b83d07463a83170b6c8d489bba6a4bcf",
+      "category": "Sosial & Emosional"
+    },
+    {
+      "file": "quiz-06-berani-percaya-diri.html",
+      "title": "Berani & Percaya Diri",
+      "source": "Teks yang ditempel (1)(20261218-162021).txt",
+      "bytes": 15632,
+      "sha256": "2d93165ef4fadeb521496ef3bd1ab462f5a8caf559a0923ff00cd364eca2b27b",
+      "category": "Sosial & Emosional"
+    },
+    {
+      "file": "quiz-07-atur-waktu-atur-hp.html",
+      "title": "Atur Waktu, Atur HP",
+      "source": "Teks yang ditempel (1)(20261218-162043).txt",
+      "bytes": 16797,
+      "sha256": "5eb03767a9fa0ead61134d50fc4d1a1023f80a45e0578eba1cb6ada25d36a65f",
+      "category": "Manajemen Diri"
+    },
+    {
+      "file": "quiz-08-detektif-komunikasi.html",
+      "title": "Detektif Komunikasi",
+      "source": "Teks yang ditempel (1)(20261218-162103).txt",
+      "bytes": 19715,
+      "sha256": "f325222b72110008fb8390b85405488671046cdaa355adcd3d4fccf92f06c8ff",
+      "category": "Komunikasi"
+    },
+    {
+      "file": "quiz-09-pintar-aman-digital.html",
+      "title": "Pintar & Aman Digital",
+      "source": "Teks yang ditempel (1)(20261218-162122).txt",
+      "bytes": 16137,
+      "sha256": "d80ce2d3e8200a4c78edc6fd589e32a632cd1611cdfb5f5baf715c8771789df9",
+      "category": "Literasi Digital"
+    },
+    {
+      "file": "quiz-10-kenali-perguruan-tinggi.html",
+      "title": "Kenali Perguruan Tinggi",
+      "source": "Teks yang ditempel (1)(20261218-162139).txt",
+      "bytes": 25197,
+      "sha256": "34c000d6b1d428984723ec39982314e6c97c87917474795e72f16a3e72912a2a",
+      "category": "Pendidikan & Karier"
+    },
+    {
+      "file": "quiz-11-pilih-jalan-masa-depan.html",
+      "title": "Pilih Jalan Masa Depan",
+      "source": "Teks yang ditempel (1)(20261218-162206).txt",
+      "bytes": 26327,
+      "sha256": "453c2b0253adc75ac3919fcc4aefe9124b5eea9c174a6d8dba00e9bfabd9dc5c",
+      "category": "Pendidikan & Karier"
+    },
+    {
+      "file": "quiz-12-kecerdasan-superku.html",
+      "title": "Kecerdasan Superku",
+      "source": "Teks yang ditempel (1)(20261218-162227).txt",
+      "bytes": 19911,
+      "sha256": "6431d8405e9426f2f1707bfe56dd93a68bdbb7fd09a5f8355a02a8fffa962817",
+      "category": "Mengenal Diri"
+    }
+  ]
+}

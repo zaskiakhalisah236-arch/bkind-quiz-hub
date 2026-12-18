@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Seru: Tubuhku Lagi Berubah 🎮</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff7e8;--card:#fff;--ink:#3d2c5a;--pk:#ff6fa5;--tl:#2ec4b6;--yl:#ffd166;--bad:#ff6b6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1f3d;--card:#3d2c5a;--ink:#fff7e8}}
+:root[data-theme="dark"]{--bg:#2a1f3d;--card:#3d2c5a;--ink:#fff7e8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;display:flex;justify-content:center;min-height:100vh}
+.wrap{width:100%;max-width:640px;padding:18px 14px}.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.12);text-align:center}
+h1{margin:4px 0 8px;font-size:26px;color:var(--pk)}.step{display:inline-block;background:var(--yl);color:#3d2c5a;border-radius:999px;padding:4px 14px;font-weight:bold;font-size:14px}
+.big{font-size:60px;animation:bounce 1.2s infinite}@keyframes bounce{50%{transform:translateY(-10px)}}@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.top{display:flex;justify-content:space-between;font-weight:bold;gap:8px}.bar{height:12px;background:rgba(0,0,0,.12);border-radius:8px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--tl);width:0;transition:width .4s}.rd{font-weight:bold;color:var(--tl);font-size:15px}
+.q{font-size:20px;font-weight:bold;margin:14px 0}.opt{display:block;width:100%;margin:9px 0;padding:14px;border:3px solid var(--yl);background:transparent;color:var(--ink);border-radius:16px;font-size:16px;font-family:inherit;cursor:pointer;text-align:left}.opt.mf{text-align:center;font-size:19px;font-weight:bold}.opt:hover:not(:disabled){background:var(--yl);color:#3d2c5a}.opt.ok{background:var(--tl);border-color:var(--tl);color:#fff;animation:pop .3s}.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .4s}
+.btn{background:var(--pk);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:bold;font-family:inherit;cursor:pointer;margin-top:12px;box-shadow:0 4px 0 rgba(0,0,0,.2)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--yl);font-size:15px;padding:10px 20px}.fb{min-height:48px;margin-top:8px;font-size:15px}.hide{display:none}.cta{animation:bounce 1s infinite}
+.login-note{font-size:14px;line-height:1.5}.field{display:block;width:100%;padding:13px 15px;margin:10px 0;border:2px solid var(--yl);border-radius:12px;background:transparent;color:var(--ink);font:inherit}.status{font-size:14px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere}.btn:disabled{opacity:.6;cursor:wait}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div id="login" class="card">
+  <div class="big">🦋</div><h1>Selamat Datang di BKind!</h1>
+  <p class="login-note">Login menggunakan akun siswa BKind untuk menyimpan hasil kuis kamu.</p>
+  <form id="loginForm">
+   <input class="field" id="email" type="email" placeholder="Email siswa" autocomplete="username" required>
+   <input class="field" id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+   <button class="btn" id="loginBtn" type="submit">Login & Lanjutkan</button>
+  </form>
+  <p id="loginMessage" class="status" role="status"></p>
+ </div>
+ <div id="vid" class="card hide">
+  <div class="big">🦋</div><h1>Kuis Seru: Tubuhku Lagi Berubah!</h1>
+  <p>2 ronde: Mitos atau Fakta (10 soal) dan Tebak Tubuhku (8 soal). Kumpulkan poin dan combo ya! 🔥</p>
+  <p id="studentInfo" class="login-note"></p>
+  <button class="btn" id="go">Mulai Kuis 🎮</button>
+ </div>
+ <div id="game" class="card hide">
+  <span class="step">Main Kuis 🎮</span>
+  <div class="top"><span id="rd" class="rd"></span><span id="no"></span><span id="cb">🔥 0</span><span id="pts">⭐ 0</span></div>
+  <div class="bar"><i id="bar"></i></div><div class="q" id="q"></div><div id="opts"></div><div class="fb" id="fb"></div>
+  <button class="btn hide" id="next">Lanjut ➡️</button>
+ </div>
+ <div id="end" class="card hide">
+  <div class="big" id="em"></div><h1 id="tt"></h1><p id="sc"></p><p id="ms"></p>
+  <p id="saveStatus" class="status" role="status">Menyiapkan penyimpanan hasil...</p>
+  <button class="btn ghost hide" id="retrySave">Coba Simpan Lagi</button><br>
+  <button class="btn" id="again">Main Lagi 🔁</button>
+ </div>
+</div>
+
+<script type="module">
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// KONFIGURASI FIREBASE BKIND
+const firebaseConfig = {
+ apiKey: "AIzaSyBvtTYOC9DMjMqhX_qGuJXGl-C4jfleM-I",
+ authDomain: "bkind-website.firebaseapp.com",
+ projectId: "bkind-website",
+ storageBucket: "bkind-website.firebasestorage.app",
+ messagingSenderId: "809783005187",
+ appId: "1:809783005187:web:7af7435e876170a406fe36"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let bkindStudent = null;
+let savedResultId = null;
+
+const MF=[
+["Perubahan tubuh remaja dimulai di usia yang sama persis untuk semua orang.",false,"Mitos. Waktu mulai pubertas tiap orang berbeda, dan itu normal."],
+["Jerawat muncul karena hormon membuat kulit lebih berminyak.",true,"Fakta. Hormon mengaktifkan kelenjar minyak di kulit."],
+["Memencet jerawat bikin jerawat cepat sembuh.",false,"Mitos. Memencet jerawat bisa meninggalkan bekas dan infeksi."],
+["Remaja butuh tidur sekitar 8–10 jam setiap malam.",true,"Fakta. Tidur cukup membantu pertumbuhan dan suasana hati."],
+["Mimpi basah adalah hal normal pada remaja putra.",true,"Fakta. Itu bagian dari perubahan hormon saat pubertas."],
+["Mood naik-turun saat remaja bisa dipengaruhi hormon.",true,"Fakta. Hormon ikut memengaruhi perasaan."],
+["Bau badan yang bertambah saat remaja berarti kamu jorok.",false,"Mitos. Keringat bertambah karena hormon. Mandi rutin dan deodoran membantu."],
+["Pembalut sebaiknya diganti setiap 4–6 jam.",true,"Fakta. Rutin mengganti menjaga kebersihan dan mencegah iritasi."],
+["Teman yang tumbuh lebih cepat pasti lebih sehat dari kamu.",false,"Mitos. Kecepatan tumbuh tiap orang berbeda, bukan ukuran sehat atau tidak."],
+["Minum air putih yang cukup membantu tubuh tetap segar.",true,"Fakta. Air putih membantu tubuh bekerja dengan baik."]
+].map(x=>({r:1,q:x[0],o:["🙅 Mitos","✅ Fakta"],a:x[1]?1:0,e:x[2],fixed:true}));
+
+const TB=[
+{q:"Masa perubahan tubuh dari anak-anak menuju dewasa disebut… 🌱",a:"Pubertas",w:["Menopause","Metabolisme","Fotosintesis"],e:"Pubertas dimulai karena hormon mulai aktif."},
+{q:"Menstruasi pertama pada remaja putri disebut… 🩸",a:"Menarche",w:["Ovulasi","Pubertas","Amenore"],e:"Menarche biasanya terjadi sekitar usia 10–15 tahun."},
+{q:"Hormon utama yang membuat suara putra jadi berat adalah… 🎤",a:"Testosteron",w:["Estrogen","Insulin","Adrenalin"],e:"Testosteron juga membuat otot dan bahu berkembang."},
+{q:"Kenapa jerawat sering muncul saat remaja? 😖",a:"Hormon membuat kulit lebih berminyak",w:["Karena jarang tidur siang","Karena kena angin","Karena salah makan satu kali"],e:"Hormon mengaktifkan kelenjar minyak di kulit."},
+{q:"Berapa jam tidur ideal untuk remaja? 😴",a:"8–10 jam",w:["4–5 jam","6 jam saja","12–14 jam"],e:"Tidur cukup membantu pertumbuhan dan suasana hati."},
+{q:"Pembalut sebaiknya diganti setiap… ⏰",a:"4–6 jam",w:["12 jam","Sehari sekali","Kalau sudah penuh banget"],e:"Rutin ganti menjaga kebersihan dan mencegah iritasi."},
+{q:"Teman sebayamu tumbuh lebih cepat atau lambat dari kamu. Itu… 🤔",a:"Normal, waktu tiap orang berbeda",w:["Tanda ada penyakit","Salah kamu","Harus segera diobati"],e:"Setiap tubuh punya jadwal pertumbuhan sendiri."},
+{q:"Kalau ada jerawat, sebaiknya… 🧴",a:"Cuci muka teratur, jangan dipencet",w:["Dipencet biar cepat hilang","Digosok keras","Ditutup bedak tebal terus"],e:"Memencet jerawat bisa meninggalkan bekas dan infeksi."}
+].map(x=>({r:2,q:x.q,o:null,a:x.a,w:x.w,e:x.e}));
+
+const ALL=[...MF,...TB];
+const $=id=>document.getElementById(id);
+const show=id=>["login","vid","game","end"].forEach(k=>$(k).classList.toggle("hide",k!==id));
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+let i=0,pts=0,combo=0,best=0,right=0,locked=false,startedAt=null,finished=false;
+
+async function loginStudent(event){
+ event.preventDefault();
+ const btn=$("loginBtn");
+ const msg=$("loginMessage");
+ btn.disabled=true;
+ msg.textContent="Memeriksa akun...";
+
+ try{
+  const credential=await signInWithEmailAndPassword(
+   auth,
+   $("email").value.trim(),
+   $("password").value
+  );
+
+  const user=credential.user;
+  const profileSnap=await getDoc(doc(db,"users",user.uid));
+
+  if(!profileSnap.exists()) throw new Error("Profil siswa tidak ditemukan. Hubungi pengelola BKind.");
+
+  const profile=profileSnap.data();
+
+  if(profile.role!=="siswa") throw new Error("Akun ini bukan akun siswa BKind.");
+  if(String(profile.status||"").toLowerCase()==="nonaktif") throw new Error("Akun siswa sedang nonaktif.");
+  if(!profile.fullName||!profile.className) throw new Error("Nama atau kelas belum lengkap di profil. Hubungi pengelola BKind.");
+
+  bkindStudent={
+   uid:user.uid,
+   email:user.email,
+   fullName:profile.fullName,
+   className:profile.className
+  };
+
+  $("studentInfo").textContent=`Login sebagai ${bkindStudent.fullName} • ${bkindStudent.className}`;
+  show("vid");
+
+ }catch(error){
+  console.error("Login BKind gagal:",error);
+  msg.textContent=error.message||"Login gagal. Periksa email dan password.";
+
+  try{
+   if(auth.currentUser) await signOut(auth);
+  }catch(e){
+   console.warn(e);
+  }
+
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+function begin(){
+ i=0;pts=0;combo=0;best=0;right=0;
+ finished=false;
+ savedResultId=null;
+ startedAt=Date.now();
+ show("game");
+ load();
+ window.scrollTo(0,0);
+}
+
+function load(){
+ const d=ALL[i];
+ locked=false;
+
+ $("rd").textContent=d.r===1?"Ronde 1: Mitos atau Fakta":"Ronde 2: Tebak Tubuhku";
+ $("no").textContent=(i+1)+"/"+ALL.length;
+ $("cb").textContent="🔥 "+combo;
+ $("pts").textContent="⭐ "+pts;
+ $("bar").style.width=(i/ALL.length*100)+"%";
+ $("q").textContent=d.q;
+ $("fb").textContent="";
+ $("next").classList.add("hide");
+
+ const o=$("opts");
+ o.innerHTML="";
+
+ const list=d.fixed
+  ?d.o.map((t,k)=>({t,ok:k===d.a}))
+  :sh([d.a,...d.w]).map(t=>({t,ok:t===d.a}));
+
+ list.forEach(x=>{
+  const b=document.createElement("button");
+  b.className="opt"+(d.fixed?" mf":"");
+  b.textContent=x.t;
+  b.dataset.ok=x.ok?"1":"";
+  b.onclick=()=>pick(b,x.ok);
+  o.appendChild(b);
+ });
+}
+
+function pick(btn,ok){
+ if(locked)return;
+ locked=true;
+
+ const d=ALL[i];
+
+ document.querySelectorAll(".opt").forEach(b=>{
+  b.disabled=true;
+  if(b.dataset.ok)b.classList.add("ok");
+ });
+
+ if(ok){
+  right++;
+  combo++;
+  best=Math.max(best,combo);
+  const g=10+(combo-1)*5;
+  pts+=g;
+  $("fb").textContent="🎉 Benar! +"+g+" poin. "+d.e;
+ }else{
+  btn.classList.add("bad");
+  combo=0;
+  $("fb").textContent="😅 Belum tepat. "+d.e;
+ }
+
+ $("cb").textContent="🔥 "+combo;
+ $("pts").textContent="⭐ "+pts;
+ $("next").textContent=i===ALL.length-1?"Lihat Hasil 🏆":"Lanjut ➡️";
+ $("next").classList.remove("hide");
+}
+
+async function saveBkindResult(){
+ if(!bkindStudent) throw new Error("Akun siswa belum login.");
+ if(savedResultId) return savedResultId;
+
+ const duration=Math.max(0,Math.round((Date.now()-startedAt)/1000));
+
+ const ref = await addDoc(collection(db, "hasil_quiz_01"), {
+  siswaUid:bkindStudent.uid,
+  namaSiswa:bkindStudent.fullName,
+  kelasSiswa:bkindStudent.className,
+  namaLayanan:"Kuis Seru: Tubuhku Lagi Berubah!",
+  materi:"Perubahan Fisik dan Pubertas Remaja",
+  quizId:"quiz_01_tubuhku_berubah",
+  skor:pts,
+  totalSoal:ALL.length,
+  jawabanBenar:right,
+  jawabanSalah:ALL.length-right,
+  comboTerbaik:best,
+  durasiDetik:duration,
+  selesaiPada:serverTimestamp(),
+  sumber:"bkind_quiz_01"
+ });
+
+ savedResultId=ref.id;
+ return ref.id;
+}
+
+async function finish(){
+ if(finished)return;
+ finished=true;
+
+ const r=right/ALL.length;
+ let e,t,m;
+
+ if(r>=.8){
+  e="🏆";
+  t="Master Tubuh Sehat!";
+  m="Keren! Kamu paham banget perubahan tubuhmu. Ceritakan ke temanmu ya!";
+ }else if(r>=.5){
+  e="🌟";
+  t="Remaja Cerdas!";
+  m="Bagus! Tinggal sedikit lagi. Coba ulang untuk skor sempurna.";
+ }else{
+  e="🌱";
+  t="Si Tunas Belajar";
+  m="Tidak apa-apa! Baca materinya lagi lalu coba main sekali lagi.";
+ }
+
+ $("em").textContent=e;
+ $("tt").textContent=t;
+ $("sc").textContent="Benar "+right+" dari "+ALL.length+" • Skor "+pts+" • Combo terbaik "+best+" 🔥";
+ $("ms").textContent=m;
+ $("saveStatus").textContent="Menyimpan hasil ke Firebase BKind...";
+ $("retrySave").classList.add("hide");
+ show("end");
+
+ try{
+  await saveBkindResult();
+  $("saveStatus").textContent="✅ Hasil kuis berhasil disimpan ke akun BKind kamu.";
+ }catch(error){
+  console.error("Penyimpanan hasil gagal:",error);
+  $("saveStatus").textContent="⚠️ Hasil belum tersimpan. Periksa koneksi internet lalu coba lagi.";
+  $("retrySave").classList.remove("hide");
+ }
+}
+
+$("loginForm").addEventListener("submit",loginStudent);
+$("go").onclick=begin;
+$("again").onclick=begin;
+
+$("retrySave").onclick=async()=>{
+ const b=$("retrySave");
+ b.disabled=true;
+ $("saveStatus").textContent="Mencoba menyimpan hasil...";
+
+ try{
+  await saveBkindResult();
+  $("saveStatus").textContent="✅ Hasil kuis berhasil disimpan ke akun BKind kamu.";
+  b.classList.add("hide");
+ }catch(e){
+  console.error(e);
+  $("saveStatus").textContent="⚠️ Belum berhasil disimpan. Silakan coba lagi.";
+ }finally{
+  b.disabled=false;
+ }
+};
+
+$("next").onclick=()=>{
+ i++;
+ i<ALL.length?load():finish();
+};
+</script>
+</body>
+</html>

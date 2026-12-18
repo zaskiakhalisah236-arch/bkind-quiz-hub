@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Seru: Pintar & Aman Digital 🛡️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff7e8;--card:#fff;--ink:#3d2c5a;--pk:#ff6fa5;--tl:#2ec4b6;--yl:#ffd166;--bad:#ff6b6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1f3d;--card:#3d2c5a;--ink:#fff7e8}}
+:root[data-theme="dark"]{--bg:#2a1f3d;--card:#3d2c5a;--ink:#fff7e8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;display:flex;justify-content:center;min-height:100vh}
+.wrap{width:100%;max-width:640px;padding:18px 14px}
+.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.12);text-align:center}
+h1{margin:4px 0 8px;font-size:26px;color:var(--pk)}
+.step{display:inline-block;background:var(--yl);color:#3d2c5a;border-radius:999px;padding:4px 14px;font-weight:bold;font-size:14px}
+.big{font-size:60px;animation:bounce 1.2s infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.top{display:flex;justify-content:space-between;font-weight:bold;gap:8px}
+.bar{height:12px;background:rgba(0,0,0,.12);border-radius:8px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--tl);width:0;transition:width .4s}
+.rd{font-weight:bold;color:var(--tl);font-size:15px}
+.q{font-size:20px;font-weight:bold;margin:14px 0}
+.opt{display:block;width:100%;margin:9px 0;padding:14px;border:3px solid var(--yl);background:transparent;color:var(--ink);border-radius:16px;font-size:16px;font-family:inherit;cursor:pointer;text-align:left}
+.opt.mf{text-align:center;font-size:19px;font-weight:bold}
+.opt:hover:not(:disabled){background:var(--yl);color:#3d2c5a}
+.opt.ok{background:var(--tl);border-color:var(--tl);color:#fff;animation:pop .3s}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .4s}
+.btn{background:var(--pk);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:bold;font-family:inherit;cursor:pointer;margin-top:12px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--yl);font-size:15px;padding:10px 20px}
+.fb{min-height:48px;margin-top:8px;font-size:15px}
+.hide{display:none}
+.cta{animation:bounce 1s infinite}
+.login-input{display:block;width:100%;padding:13px 15px;margin:10px 0;border:2px solid var(--yl);border-radius:14px;background:transparent;color:var(--ink);font-size:16px;font-family:inherit;outline:none}
+.login-input:focus{border-color:var(--tl)}
+.login-note{font-size:14px;line-height:1.5}
+.error{color:var(--bad);font-size:14px;min-height:22px;margin:8px 0}
+.student-info{font-size:14px;margin:8px 0 12px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+ <div id="login" class="card">
+  <div class="big">🛡️</div>
+  <h1>Selamat Datang!</h1>
+  <p>Masuk terlebih dahulu untuk memainkan Kuis Pintar & Aman Digital.</p>
+  <form id="loginForm">
+   <input class="login-input" id="email" type="email" placeholder="Email siswa" autocomplete="username" required>
+   <input class="login-input" id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+   <p id="loginError" class="error"></p>
+   <button class="btn" id="loginBtn" type="submit">Masuk & Mulai 🔐</button>
+  </form>
+  <p class="login-note">Gunakan akun siswa yang sudah didaftarkan oleh Guru BK.</p>
+ </div>
+
+ <div id="vid" class="card hide">
+  <div class="big">🛡️</div>
+  <h1>Kuis Seru: Pintar & Aman Digital!</h1>
+  <p id="welcomeText"></p>
+  <p>2 ronde: Mitos atau Fakta (8 soal) dan Pilihan Ganda (6 soal). Kumpulkan poin dan combo ya! 🔥</p>
+  <button class="btn" id="go">Mulai Kuis 🎮</button>
+ </div>
+
+ <div id="game" class="card hide">
+  <span class="step">Main Kuis 🎮</span>
+  <div class="student-info" id="studentInfo"></div>
+  <div class="top"><span id="rd" class="rd"></span><span id="no"></span><span id="cb">🔥 0</span><span id="pts">⭐ 0</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="q" id="q"></div>
+  <div id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <button class="btn hide" id="next">Lanjut ➡️</button>
+ </div>
+
+ <div id="end" class="card hide">
+  <div class="big" id="em"></div>
+  <h1 id="tt"></h1>
+  <p id="sc"></p>
+  <p id="ms"></p>
+  <p id="saveStatus" class="login-note"></p>
+  <button class="btn" id="again">Main Lagi 🔁</button>
+  <button class="btn ghost" id="logout">Keluar</button>
+ </div>
+
+</div>
+
+<script type="module">
+import { initializeApp, getApps, getApp }
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut }
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+ getFirestore, doc, getDoc, collection, addDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBvtTYOC9DMjMqhX_qGuJXGl-C4jfleM-I",
+ authDomain: "bkind-website.firebaseapp.com",
+ projectId: "bkind-website",
+ storageBucket: "bkind-website.firebasestorage.app",
+ messagingSenderId: "809783005187",
+ appId: "1:809783005187:web:7af7435e876170a406fe36"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let bkindStudent = null;
+let startTime = 0;
+let i = 0, pts = 0, combo = 0, best = 0, locked = false, right = 0;
+let jawabanPerSoal = [];
+let isSaving = false;
+
+const MF=[
+["Cyberbullying adalah perundungan yang dilakukan lewat media digital.",true,"Fakta. Bentuknya bisa berupa ejekan, hinaan, atau menyebar aib di dunia maya."],
+["Kalau dibully di dunia maya, sebaiknya dibalas dengan hinaan yang lebih keras.",false,"Mitos. Membalas justru memperburuk keadaan. Simpan bukti, blokir, laporkan, dan ceritakan ke orang dewasa tepercaya."],
+["Menyimpan tangkapan layar berguna sebagai bukti saat melaporkan cyberbullying.",true,"Fakta. Bukti membantu pihak yang berwenang menangani masalahnya."],
+["Semua informasi yang viral pasti benar.",false,"Mitos. Informasi viral belum tentu benar. Cek sumbernya dulu sebelum percaya atau membagikan."],
+["Kata sandi sebaiknya dibagikan ke teman dekat supaya mudah dibantu.",false,"Mitos. Kata sandi bersifat rahasia dan sebaiknya tidak dibagikan kepada siapa pun."],
+["Link dari orang tak dikenal yang menjanjikan hadiah bisa jadi jebakan penipuan.",true,"Fakta. Ini sering disebut phishing, yaitu upaya mencuri data lewat link palsu."],
+["Mengatur akun media sosial menjadi privat membantu melindungi data pribadi.",true,"Fakta. Akun privat membatasi siapa yang bisa melihat informasimu."],
+["Ikut membagikan konten yang menyakiti orang lain tidak ada akibatnya.",false,"Mitos. Ikut menyebarkan berarti ikut menyakiti dan bisa berdampak pada orang lain dan dirimu."]
+].map((x,k)=>({
+ id:"q"+(k+1),r:1,q:x[0],o:["🙅 Mitos","✅ Fakta"],
+ a:x[1]?1:0,e:x[2],fixed:true
+}));
+
+const TB=[
+{q:"Langkah tepat saat mengalami cyberbullying adalah… 🛡️",a:"Menyimpan bukti, memblokir, dan bercerita ke orang dewasa tepercaya",w:["Membalas dengan hinaan","Menyebarkan masalahnya ke banyak orang","Menyalahkan diri sendiri"],e:"Langkah ini melindungi dirimu dan membantu masalah ditangani dengan benar."},
+{q:"Contoh data pribadi yang harus dijaga adalah… 🔐",a:"Kata sandi, alamat rumah, dan nomor HP",w:["Warna favorit","Lagu kesukaan","Nama tokoh kartun"],e:"Data pribadi bisa disalahgunakan jika jatuh ke tangan yang salah."},
+{q:"Sebelum membagikan berita yang heboh, sebaiknya… 📰",a:"Memeriksa kebenaran dan sumbernya",w:["Langsung membagikan ke semua grup","Menambahkan bumbu agar lebih seru","Menunggu orang lain percaya dulu"],e:"Mengecek sumber mencegah penyebaran hoaks."},
+{q:"Contoh konten negatif adalah… ⚠️",a:"Hoaks dan konten kekerasan",w:["Video tutorial belajar","Berita dari sumber resmi","Materi pelajaran online"],e:"Konten negatif sebaiknya dihindari dan dilaporkan."},
+{q:"Kata sandi yang kuat sebaiknya… 🔑",a:"Menggabungkan huruf, angka, dan simbol serta tidak mudah ditebak",w:["Memakai tanggal lahir saja","Memakai 123456","Sama untuk semua akun dan dibagikan"],e:"Kata sandi yang kuat lebih sulit ditebak orang lain."},
+{q:"Apa tujuan literasi digital? 💻",a:"Menggunakan teknologi dengan cerdas, aman, dan bertanggung jawab",w:["Menghabiskan waktu online sebanyak mungkin","Menyebarkan semua informasi","Menghindari semua teknologi"],e:"Literasi digital membuat kita bijak di dunia online."}
+].map((x,k)=>({
+ id:"q"+(k+9),r:2,q:x.q,o:null,a:x.a,w:x.w,e:x.e,fixed:false
+}));
+
+const ALL=[...MF,...TB];
+const $=id=>document.getElementById(id);
+
+function show(id){
+ ["login","vid","game","end"].forEach(k=>$(k).classList.toggle("hide",k!==id));
+}
+
+function authErrorMessage(error){
+ const code=error?.code||"";
+ if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(code))
+  return "Email atau password tidak sesuai.";
+ if(code==="auth/invalid-email") return "Format email tidak valid.";
+ if(code==="auth/too-many-requests") return "Terlalu banyak percobaan login. Coba lagi nanti.";
+ if(code==="auth/network-request-failed") return "Koneksi internet bermasalah. Silakan coba lagi.";
+ return error?.message || "Login gagal. Silakan coba kembali.";
+}
+
+$("loginForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const btn=$("loginBtn");
+ $("loginError").textContent="";
+ btn.disabled=true;
+ btn.textContent="Memeriksa akun...";
+
+ try{
+  const credential=await signInWithEmailAndPassword(auth,email,password);
+  const user=credential.user;
+  const profileSnap=await getDoc(doc(db,"users",user.uid));
+
+  if(!profileSnap.exists())
+   throw new Error("Profil siswa belum terdaftar. Hubungi Guru BK.");
+
+  const profile=profileSnap.data();
+
+  if(profile.role!=="siswa")
+   throw new Error("Akun ini bukan akun siswa.");
+
+  if(profile.status==="nonaktif")
+   throw new Error("Akun siswa sedang tidak aktif. Hubungi Guru BK.");
+
+  if(typeof profile.fullName!=="string"||!profile.fullName.trim()||
+     typeof profile.className!=="string"||!profile.className.trim())
+   throw new Error("Data nama atau kelas belum lengkap. Hubungi Guru BK.");
+
+  bkindStudent={
+   uid:user.uid,
+   email:user.email,
+   fullName:profile.fullName.trim(),
+   className:profile.className.trim()
+  };
+
+  $("welcomeText").textContent="Halo, "+bkindStudent.fullName+"! Yuk, buktikan bahwa kamu pengguna digital yang cerdas dan aman.";
+  show("vid");
+  window.scrollTo(0,0);
+
+ }catch(error){
+  $("loginError").textContent=authErrorMessage(error);
+  if(error.message?.includes("Profil")||error.message?.includes("Akun")||error.message?.includes("Data nama"))
+   $("loginError").textContent=error.message;
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Masuk & Mulai 🔐";
+ }
+});
+
+function shuffle(array){
+ return [...array].sort(()=>Math.random()-.5);
+}
+
+function begin(){
+ if(!bkindStudent){show("login");return;}
+ i=0;pts=0;combo=0;best=0;right=0;
+ jawabanPerSoal=[];
+ startTime=Date.now();
+ $("studentInfo").textContent=bkindStudent.fullName+" • "+bkindStudent.className;
+ show("game");
+ load();
+ window.scrollTo(0,0);
+}
+
+function load(){
+ const d=ALL[i];
+ locked=false;
+ $("rd").textContent=d.r===1?"Ronde 1: Mitos atau Fakta":"Ronde 2: Pilihan Ganda";
+ $("no").textContent=(i+1)+"/"+ALL.length;
+ $("cb").textContent="🔥 "+combo;
+ $("pts").textContent="⭐ "+pts;
+ $("bar").style.width=(i/ALL.length*100)+"%";
+ $("q").textContent=d.q;
+ $("fb").textContent="";
+ $("next").classList.add("hide");
+ const o=$("opts");
+ o.innerHTML="";
+
+ const list=d.fixed
+  ?d.o.map((t,k)=>({t,ok:k===d.a}))
+  :shuffle([d.a,...d.w]).map(t=>({t,ok:t===d.a}));
+
+ list.forEach(x=>{
+  const b=document.createElement("button");
+  b.className="opt"+(d.fixed?" mf":"");
+  b.textContent=x.t;
+  b.dataset.ok=x.ok?"1":"";
+  b.onclick=()=>pick(b,x.ok);
+  o.appendChild(b);
+ });
+}
+
+function pick(btn,ok){
+ if(locked)return;
+ locked=true;
+ const d=ALL[i];
+ const buttons=[...document.querySelectorAll(".opt")];
+
+ buttons.forEach(b=>{
+  b.disabled=true;
+  if(b.dataset.ok)b.classList.add("ok");
+ });
+
+ let poin=0;
+ if(ok){
+  right++;
+  combo++;
+  best=Math.max(best,combo);
+  poin=10+(combo-1)*5;
+  pts+=poin;
+  $("fb").textContent="🎉 Benar! +"+poin+" poin. "+d.e;
+ }else{
+  btn.classList.add("bad");
+  combo=0;
+  $("fb").textContent="😅 Belum tepat. "+d.e;
+ }
+
+ jawabanPerSoal.push({
+  nomorSoal:i+1,
+  idSoal:d.id,
+  ronde:d.r===1?"Mitos atau Fakta":"Pilihan Ganda",
+  pertanyaan:d.q,
+  jawabanSiswa:btn.textContent,
+  jawabanBenar:d.fixed?d.o[d.a]:d.a,
+  benar:ok,
+  poinDiperoleh:poin,
+  feedback:d.e
+ });
+
+ $("cb").textContent="🔥 "+combo;
+ $("pts").textContent="⭐ "+pts;
+ $("next").textContent=i===ALL.length-1?"Lihat Hasil 🏆":"Lanjut ➡️";
+ $("next").classList.remove("hide");
+}
+
+async function fin(){
+ const r=right/ALL.length;
+ let e,t,m;
+
+ if(r>=.8){
+  e="🏆";t="Master Digital Cerdas!";
+  m="Keren! Kamu paham banget keamanan digital. Terus jadi pengguna yang pintar, bijak, dan aman ya!";
+ }else if(r>=.5){
+  e="🌟";t="Remaja Cerdas!";
+  m="Bagus! Kamu sudah memahami banyak hal tentang dunia digital. Terus tingkatkan pengetahuanmu!";
+ }else{
+  e="🌱";t="Si Tunas Digital";
+  m="Tidak apa-apa! Belajar keamanan digital adalah proses. Yuk, pelajari lagi materinya dan coba kembali!";
+ }
+
+ $("em").textContent=e;
+ $("tt").textContent=t;
+ $("sc").textContent="Benar "+right+" dari "+ALL.length+" • Skor "+pts+" • Combo terbaik "+best+" 🔥";
+ $("ms").textContent=m;
+ $("bar").style.width="100%";
+ show("end");
+
+ await saveResult();
+}
+
+async function saveResult(){
+ if(isSaving)return;
+ isSaving=true;
+ $("saveStatus").textContent="⏳ Menyimpan hasil kuis...";
+
+ try{
+  if(!bkindStudent)throw new Error("Data siswa tidak ditemukan. Silakan login kembali.");
+
+  const durasiDetik=Math.max(0,Math.floor((Date.now()-startTime)/1000));
+
+  await addDoc(collection(db,"hasil_quiz_09"),{
+   siswaUid:bkindStudent.uid,
+   namaSiswa:bkindStudent.fullName,
+   kelasSiswa:bkindStudent.className,
+   namaLayanan:"Kuis Seru: Pintar & Aman Digital!",
+   materi:"Literasi Digital, Cyberbullying, Hoaks, Konten Negatif, Phishing, Kata Sandi, dan Perlindungan Data Pribadi",
+   quizId:"quiz_09_pintar_aman_digital",
+   skor:pts,
+   totalSoal:14,
+   jawabanBenar:right,
+   jawabanSalah:14-right,
+   comboTerbaik:best,
+   durasiDetik,
+   jawabanPerSoal,
+   selesaiPada:serverTimestamp(),
+   sumber:"bkind_quiz_09"
+  });
+
+  $("saveStatus").textContent="✅ Hasil kuis berhasil disimpan. Terima kasih sudah belajar!";
+ }catch(error){
+  console.error("Gagal menyimpan hasil kuis:",error);
+  $("saveStatus").textContent="⚠️ Hasil belum berhasil disimpan. Periksa koneksi internet atau hubungi Guru BK. Silakan jangan tutup halaman ini dahulu.";
+ }finally{
+  isSaving=false;
+ }
+}
+
+$("go").onclick=begin;
+$("again").onclick=begin;
+$("next").onclick=()=>{
+ i++;
+ if(i<ALL.length)load();
+ else fin();
+};
+
+$("logout").onclick=async()=>{
+ try{
+  await signOut(auth);
+  bkindStudent=null;
+  $("loginForm").reset();
+  $("loginError").textContent="";
+  show("login");
+  window.scrollTo(0,0);
+ }catch(error){
+  $("saveStatus").textContent="Gagal keluar: "+error.message;
+ }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Seru: Pilih Jalan Masa Depan 🧭</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<style>
+:root{
+  --bg:#fff7e8;
+  --card:#fff;
+  --ink:#3d2c5a;
+  --pk:#ff6fa5;
+  --tl:#2ec4b6;
+  --yl:#ffd166;
+  --bad:#ff6b6b;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#2a1f3d;
+    --card:#3d2c5a;
+    --ink:#fff7e8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#2a1f3d;
+  --card:#3d2c5a;
+  --ink:#fff7e8;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Trebuchet MS",Verdana,sans-serif;
+  display:flex;
+  justify-content:center;
+  min-height:100vh;
+}
+.wrap{width:100%;max-width:640px;padding:18px 14px}
+.card{
+  background:var(--card);
+  border-radius:24px;
+  padding:20px;
+  box-shadow:0 6px 0 rgba(0,0,0,.12);
+  text-align:center;
+  margin-bottom:16px;
+}
+h1{margin:4px 0 8px;font-size:26px;color:var(--pk)}
+h2{color:var(--pk)}
+p{line-height:1.55}
+.step{
+  display:inline-block;
+  background:var(--yl);
+  color:#3d2c5a;
+  border-radius:999px;
+  padding:4px 14px;
+  font-weight:bold;
+  font-size:14px;
+}
+.big{font-size:60px;animation:bounce 1.2s infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.top{
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.bar{
+  height:12px;
+  background:rgba(0,0,0,.12);
+  border-radius:8px;
+  overflow:hidden;
+  margin:10px 0;
+}
+.bar i{
+  display:block;
+  height:100%;
+  background:var(--tl);
+  width:0;
+  transition:width .4s;
+}
+.rd{font-weight:bold;color:var(--tl);font-size:15px}
+.q{font-size:20px;font-weight:bold;margin:14px 0}
+.opt{
+  display:block;
+  width:100%;
+  margin:9px 0;
+  padding:14px;
+  border:3px solid var(--yl);
+  background:transparent;
+  color:var(--ink);
+  border-radius:16px;
+  font-size:16px;
+  font-family:inherit;
+  cursor:pointer;
+  text-align:left;
+}
+.opt.mf{text-align:center;font-size:19px;font-weight:bold}
+.opt:hover:not(:disabled){background:var(--yl);color:#3d2c5a}
+.opt.ok{background:var(--tl);border-color:var(--tl);color:#fff;animation:pop .3s}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .4s}
+.opt:disabled{cursor:default;opacity:1}
+.btn{
+  background:var(--pk);
+  color:#fff;
+  border:0;
+  border-radius:999px;
+  padding:14px 30px;
+  font-size:18px;
+  font-weight:bold;
+  font-family:inherit;
+  cursor:pointer;
+  margin-top:12px;
+  box-shadow:0 4px 0 rgba(0,0,0,.2);
+}
+.btn.ghost{
+  background:transparent;
+  color:var(--ink);
+  box-shadow:none;
+  border:2px solid var(--yl);
+  font-size:15px;
+  padding:10px 20px;
+}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.fb{min-height:48px;margin-top:8px;font-size:15px}
+.hide{display:none!important}
+.cta{animation:bounce 1s infinite}
+.input{
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border:2px solid var(--yl);
+  border-radius:14px;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:16px;
+  font-family:inherit;
+}
+.notice{
+  background:rgba(46,196,182,.13);
+  border:1px solid var(--tl);
+  padding:12px;
+  border-radius:14px;
+  margin:12px 0;
+  font-size:14px;
+}
+.error{
+  color:var(--bad);
+  font-weight:bold;
+  min-height:22px;
+  font-size:14px;
+}
+.result-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:16px 0;
+}
+.result-box{
+  background:var(--bg);
+  border:2px solid var(--yl);
+  border-radius:16px;
+  padding:12px 8px;
+}
+.result-box strong{display:block;font-size:24px;color:var(--pk)}
+.result-box span{font-size:13px}
+.review{
+  text-align:left;
+  background:var(--bg);
+  border-radius:16px;
+  padding:14px;
+  margin:12px 0;
+  border-left:5px solid var(--tl);
+}
+.review.wrong{border-left-color:var(--bad)}
+.review h3{font-size:15px;margin:0 0 8px}
+.review p{font-size:14px;margin:5px 0}
+.correct-text{color:var(--tl);font-weight:bold}
+.wrong-text{color:var(--bad);font-weight:bold}
+.small{font-size:13px;opacity:.85}
+.student-info{
+  background:rgba(255,209,102,.25);
+  border-radius:14px;
+  padding:10px;
+  margin:12px 0;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- LOGIN SISWA -->
+  <div id="login" class="card">
+    <div class="big">🧭</div>
+    <h1>Selamat Datang di BKind!</h1>
+    <p>Masuk terlebih dahulu untuk mengikuti Kuis Seru: Pilih Jalan Masa Depan.</p>
+
+    <form id="loginForm">
+      <input class="input" id="email" type="email"
+        placeholder="Email siswa" autocomplete="username" required>
+
+      <input class="input" id="password" type="password"
+        placeholder="Password" autocomplete="current-password" required>
+
+      <button class="btn" id="loginBtn" type="submit">
+        Login & Mulai 🚀
+      </button>
+    </form>
+
+    <p id="loginError" class="error"></p>
+    <p class="small">Gunakan akun siswa BKind yang telah terdaftar.</p>
+  </div>
+
+
+  <!-- HALAMAN PEMBUKA -->
+  <div id="welcome" class="card hide">
+    <div class="big">🧭</div>
+    <span class="step">Quiz 11 BKIND</span>
+    <h1>Kuis Seru: Pilih Jalan Masa Depan!</h1>
+
+    <div class="student-info">
+      <strong id="studentName"></strong><br>
+      Kelas: <span id="studentClass"></span>
+    </div>
+
+    <p>
+      Yuk, kenali berbagai faktor yang perlu dipertimbangkan
+      sebelum memilih sekolah lanjutan!
+    </p>
+
+    <div class="notice">
+      <strong>Petunjuk Kuis</strong><br>
+      2 ronde: Mitos atau Fakta (8 soal) dan Pilihan Ganda (6 soal).
+      Kumpulkan poin dan combo sebanyak mungkin! 🔥
+    </div>
+
+    <button class="btn" id="go">Mulai Kuis 🎮</button>
+    <br>
+    <button class="btn ghost" id="logoutWelcome">Keluar Akun</button>
+  </div>
+
+
+  <!-- HALAMAN QUIZ -->
+  <div id="game" class="card hide">
+    <span class="step">Main Kuis 🎮</span>
+
+    <div class="top">
+      <span id="rd" class="rd"></span>
+      <span id="no"></span>
+      <span id="cb">🔥 0</span>
+      <span id="pts">⭐ 0</span>
+    </div>
+
+    <div class="bar"><i id="bar"></i></div>
+    <div class="q" id="q"></div>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+
+    <button class="btn hide" id="next">Lanjut ➡️</button>
+  </div>
+
+
+  <!-- HALAMAN HASIL -->
+  <div id="end" class="card hide">
+    <div class="big" id="em">🏆</div>
+    <h1 id="tt"></h1>
+
+    <div class="student-info">
+      <strong id="resultName"></strong><br>
+      Kelas: <span id="resultClass"></span>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-box">
+        <strong id="scoreValue">0</strong>
+        <span>Total Skor</span>
+      </div>
+      <div class="result-box">
+        <strong id="percentValue">0%</strong>
+        <span>Persentase Benar</span>
+      </div>
+      <div class="result-box">
+        <strong id="rightValue">0</strong>
+        <span>Jawaban Benar</span>
+      </div>
+      <div class="result-box">
+        <strong id="wrongValue">0</strong>
+        <span>Jawaban Salah</span>
+      </div>
+      <div class="result-box">
+        <strong id="bestValue">0</strong>
+        <span>Combo Terbaik 🔥</span>
+      </div>
+      <div class="result-box">
+        <strong id="durationValue">0</strong>
+        <span>Durasi (detik)</span>
+      </div>
+    </div>
+
+    <p id="ms"></p>
+
+    <div class="notice" id="saveStatus">
+      Menyimpan hasil kuis...
+    </div>
+
+    <h2>📝 Rekap Jawaban Kamu</h2>
+    <p class="small">
+      Berikut hasil jawaban dari setiap soal yang sudah kamu kerjakan.
+    </p>
+
+    <div id="reviewList"></div>
+
+    <button class="btn" id="again">Kembali ke Beranda 🔁</button>
+    <br>
+    <button class="btn ghost" id="logoutEnd">Logout</button>
+  </div>
+
+</div>
+
+
+<script type="module">
+import {
+  initializeApp,
+  getApps,
+  getApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  addDoc,
+  collection,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* ==========================================
+   FIREBASE CONFIGURATION
+========================================== */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBvtTYOC9DMjMqhX_qGuJXGl-C4jfleM-I",
+  authDomain: "bkind-website.firebaseapp.com",
+  projectId: "bkind-website",
+  storageBucket: "bkind-website.firebasestorage.app",
+  messagingSenderId: "809783005187",
+  appId: "1:809783005187:web:7af7435e876170a406fe36"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+/* ==========================================
+   IDENTITAS QUIZ 11
+========================================== */
+
+const QUIZ_CONFIG = {
+  collection: "hasil_quiz_11",
+  namaLayanan: "Kuis Seru: Pilih Jalan Masa Depan!",
+  materi: "Minat, Bakat, Kemampuan Akademik, Dukungan Keluarga, Biaya, Lokasi, dan Pengambilan Keputusan Sekolah Lanjutan",
+  quizId: "quiz_11_pilih_jalan_masa_depan",
+  sumber: "bkind_quiz_11",
+  totalSoal: 14
+};
+
+
+/* ==========================================
+   DATA SOAL ASLI QUIZ 11
+========================================== */
+
+const MF = [
+  [
+    "Minat dan bakat adalah faktor penting dalam memilih sekolah lanjutan.",
+    true,
+    "Fakta. Memilih sesuai minat dan bakat membuat belajar lebih semangat dan bermakna."
+  ],
+  [
+    "Memilih sekolah lanjutan hanya karena teman-teman memilihnya adalah cara terbaik.",
+    false,
+    "Mitos. Setiap orang punya minat, bakat, dan kemampuan yang berbeda, jadi pilihan teman belum tentu cocok untukmu."
+  ],
+  [
+    "Kemampuan akademik perlu dipertimbangkan saat memilih sekolah lanjutan.",
+    true,
+    "Fakta. Pilihan yang sesuai kemampuan membantu kita tetap bisa mengikuti pembelajaran dengan baik."
+  ],
+  [
+    "Biaya dan peluang beasiswa bisa memengaruhi pilihan sekolah lanjutan.",
+    true,
+    "Fakta. Faktor biaya adalah pertimbangan nyata, dan beasiswa bisa membuka peluang."
+  ],
+  [
+    "Gengsi atau nama besar sekolah adalah satu-satunya hal yang perlu dipertimbangkan.",
+    false,
+    "Mitos. Banyak faktor lain yang penting, seperti minat, kemampuan, biaya, dan lokasi."
+  ],
+  [
+    "Berdiskusi dengan orang tua dan guru BK bisa membantu mengambil keputusan.",
+    true,
+    "Fakta. Masukan dari orang yang tepat membuat pertimbangan lebih matang."
+  ],
+  [
+    "Pasti ada satu pilihan yang sempurna tanpa kekurangan sama sekali.",
+    false,
+    "Mitos. Hampir semua pilihan punya kelebihan dan kekurangan. Pilih yang paling cocok denganmu."
+  ],
+  [
+    "Akreditasi dan fasilitas sekolah layak dipertimbangkan saat memilih.",
+    true,
+    "Fakta. Keduanya memengaruhi kualitas dan kenyamanan belajar."
+  ]
+].map((x, index) => ({
+  id: index + 1,
+  r: 1,
+  q: x[0],
+  o: ["🙅 Mitos", "✅ Fakta"],
+  a: x[1] ? 1 : 0,
+  e: x[2],
+  fixed: true
+}));
+
+
+const TB = [
+  {
+    q: "Faktor dari dalam diri saat memilih sekolah lanjutan adalah… 🧭",
+    a: "Minat dan bakat",
+    w: ["Jarak rumah ke sekolah", "Pilihan teman", "Biaya pendaftaran"],
+    e: "Minat dan bakat berasal dari dalam diri kita sendiri."
+  },
+  {
+    q: "Termasuk faktor dari luar diri adalah… 🚗",
+    a: "Dukungan keluarga dan biaya",
+    w: ["Minat pribadi", "Bakat pribadi", "Cita-cita pribadi"],
+    e: "Dukungan keluarga dan biaya berasal dari luar diri kita."
+  },
+  {
+    q: "Langkah setelah mengetahui faktor-faktor pilihan adalah… ⚖️",
+    a: "Membandingkan pilihan dan mengurutkan prioritas",
+    w: ["Memilih secara acak", "Menunggu orang lain memutuskan", "Menunda tanpa batas"],
+    e: "Membandingkan dan memprioritaskan membuat keputusan lebih terarah."
+  },
+  {
+    q: "Mengapa tidak boleh asal ikut-ikutan teman memilih sekolah? 🚫",
+    a: "Karena minat, bakat, dan kemampuan setiap orang berbeda",
+    w: ["Karena teman selalu salah", "Karena tidak boleh punya teman", "Karena sekolah yang sama pasti buruk"],
+    e: "Pilihan terbaik adalah yang sesuai dengan dirimu sendiri."
+  },
+  {
+    q: "Siapa yang bisa diajak berdiskusi saat bingung memilih? 🗣️",
+    a: "Orang tua, guru BK, dan kakak alumni",
+    w: ["Hanya diri sendiri tanpa informasi", "Orang tak dikenal di internet", "Siapa saja yang paling ribut"],
+    e: "Orang yang tepat bisa memberi masukan dan informasi yang dapat dipercaya."
+  },
+  {
+    q: "Faktor lokasi dan jarak penting karena… 📍",
+    a: "Memengaruhi waktu, biaya, dan kenyamanan belajar",
+    w: ["Menentukan nilai ujian otomatis", "Menjamin pasti diterima", "Tidak memengaruhi apa pun"],
+    e: "Jarak yang jauh bisa menambah biaya dan menyita waktu."
+  }
+].map((x, index) => ({
+  id: index + 9,
+  r: 2,
+  q: x.q,
+  o: null,
+  a: x.a,
+  w: x.w,
+  e: x.e,
+  fixed: false
+}));
+
+
+const ALL = [...MF, ...TB];
+
+
+/* ==========================================
+   ELEMENT HELPER
+========================================== */
+
+const $ = id => document.getElementById(id);
+
+const show = id => {
+  ["login", "welcome", "game", "end"].forEach(key => {
+    $(key).classList.toggle("hide", key !== id);
+  });
+};
+
+const shuffle = array => {
+  return [...array]
+    .map(value => ({ sort: Math.random(), value }))
+    .sort((a, b) => a.sort - b.sort)
+    .map(item => item.value);
+};
+
+
+/* ==========================================
+   DATA SISWA DAN STATUS QUIZ
+========================================== */
+
+let bkindStudent = null;
+
+let i = 0;
+let pts = 0;
+let combo = 0;
+let best = 0;
+let right = 0;
+let locked = false;
+
+let startTime = null;
+let durationSeconds = 0;
+
+let answerHistory = [];
+
+
+/* ==========================================
+   LOGIN DAN VALIDASI AKUN
+========================================== */
+
+function translateAuthError(error) {
+  const messages = {
+    "auth/invalid-credential": "Email atau password tidak sesuai.",
+    "auth/wrong-password": "Email atau password tidak sesuai.",
+    "auth/user-not-found": "Email atau password tidak sesuai.",
+    "auth/invalid-email": "Format email tidak valid.",
+    "auth/too-many-requests": "Terlalu banyak percobaan login. Coba lagi nanti.",
+    "auth/network-request-failed": "Koneksi internet bermasalah. Silakan coba lagi."
+  };
+
+  return messages[error.code] || error.message || "Login gagal. Silakan coba lagi.";
+}
+
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  $("loginError").textContent = "";
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Memeriksa akun...";
+
+  try {
+    const credential = await signInWithEmailAndPassword(auth, email, password);
+    const user = credential.user;
+
+    const profileSnap = await getDoc(doc(db, "users", user.uid));
+
+    if (!profileSnap.exists()) {
+      throw new Error("Profil siswa belum terdaftar. Hubungi Guru BK.");
+    }
+
+    const profile = profileSnap.data();
+
+    if (profile.role !== "siswa") {
+      throw new Error("Akun ini bukan akun siswa.");
+    }
+
+    if (profile.status === "nonaktif") {
+      throw new Error("Akun siswa sedang tidak aktif. Hubungi Guru BK.");
+    }
+
+    if (
+      typeof profile.fullName !== "string" ||
+      !profile.fullName.trim() ||
+      typeof profile.className !== "string" ||
+      !profile.className.trim()
+    ) {
+      throw new Error("Data nama atau kelas belum lengkap. Hubungi Guru BK.");
+    }
+
+    bkindStudent = {
+      uid: user.uid,
+      email: user.email,
+      fullName: profile.fullName,
+      className: profile.className
+    };
+
+    $("studentName").textContent = bkindStudent.fullName;
+    $("studentClass").textContent = bkindStudent.className;
+
+    show("welcome");
+    window.scrollTo(0, 0);
+
+  } catch (error) {
+    $("loginError").textContent =
+      error.code ? translateAuthError(error) : error.message;
+
+  } finally {
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "Login & Mulai 🚀";
+  }
+});
+
+
+/* ==========================================
+   MULAI QUIZ
+========================================== */
+
+function begin() {
+  if (!bkindStudent) {
+    show("login");
+    return;
+  }
+
+  i = 0;
+  pts = 0;
+  combo = 0;
+  best = 0;
+  right = 0;
+  locked = false;
+
+  answerHistory = [];
+  startTime = Date.now();
+  durationSeconds = 0;
+
+  show("game");
+  load();
+
+  window.scrollTo(0, 0);
+}
+
+
+/* ==========================================
+   TAMPILKAN SOAL
+========================================== */
+
+function load() {
+  const d = ALL[i];
+
+  locked = false;
+
+  $("rd").textContent =
+    d.r === 1
+      ? "Ronde 1: Mitos atau Fakta"
+      : "Ronde 2: Pilihan Ganda";
+
+  $("no").textContent = (i + 1) + "/" + ALL.length;
+  $("cb").textContent = "🔥 " + combo;
+  $("pts").textContent = "⭐ " + pts;
+
+  $("bar").style.width = (i / ALL.length * 100) + "%";
+
+  $("q").textContent = d.q;
+  $("fb").textContent = "";
+  $("next").classList.add("hide");
+
+  const optionsContainer = $("opts");
+  optionsContainer.innerHTML = "";
+
+  const list = d.fixed
+    ? d.o.map((text, index) => ({
+        text,
+        correct: index === d.a
+      }))
+    : shuffle([d.a, ...d.w]).map(text => ({
+        text,
+        correct: text === d.a
+      }));
+
+  list.forEach(option => {
+    const button = document.createElement("button");
+
+    button.className = "opt" + (d.fixed ? " mf" : "");
+    button.textContent = option.text;
+    button.dataset.correct = option.correct ? "1" : "0";
+
+    button.addEventListener("click", () => {
+      pick(button, option.correct);
+    });
+
+    optionsContainer.appendChild(button);
+  });
+}
+
+
+/* ==========================================
+   PROSES JAWABAN DAN SKOR
+========================================== */
+
+function pick(button, isCorrect) {
+  if (locked) return;
+
+  locked = true;
+
+  const d = ALL[i];
+
+  document.querySelectorAll(".opt").forEach(option => {
+    option.disabled = true;
+
+    if (option.dataset.correct === "1") {
+      option.classList.add("ok");
+    }
+  });
+
+  let earnedPoints = 0;
+
+  if (isCorrect) {
+    right++;
+    combo++;
+    best = Math.max(best, combo);
+
+    earnedPoints = 10 + (combo - 1) * 5;
+    pts += earnedPoints;
+
+    $("fb").textContent =
+      "🎉 Benar! +" + earnedPoints + " poin. " + d.e;
+
+  } else {
+    button.classList.add("bad");
+    combo = 0;
+
+    $("fb").textContent = "😅 Belum tepat. " + d.e;
+  }
+
+  answerHistory.push({
+    nomorSoal: i + 1,
+    idSoal: d.id,
+    ronde: d.r === 1 ? "Mitos atau Fakta" : "Pilihan Ganda",
+    pertanyaan: d.q,
+    jawabanSiswa: button.textContent,
+    jawabanBenar: d.fixed ? d.o[d.a] : d.a,
+    benar: isCorrect,
+    poinDiperoleh: earnedPoints,
+    feedback: d.e
+  });
+
+  $("cb").textContent = "🔥 " + combo;
+  $("pts").textContent = "⭐ " + pts;
+
+  $("next").textContent =
+    i === ALL.length - 1
+      ? "Lihat Hasil 🏆"
+      : "Lanjut ➡️";
+
+  $("next").classList.remove("hide");
+}
+
+
+/* ==========================================
+   FORMAT DURASI
+========================================== */
+
+function formatDuration(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = seconds % 60;
+
+  if (minutes <= 0) {
+    return remainingSeconds + " detik";
+  }
+
+  return minutes + " menit " + remainingSeconds + " detik";
+}
+
+
+/* ==========================================
+   REKAP JAWABAN SISWA
+========================================== */
+
+function renderReview() {
+  const container = $("reviewList");
+  container.innerHTML = "";
+
+  answerHistory.forEach(item => {
+    const review = document.createElement("div");
+
+    review.className = "review" + (item.benar ? "" : " wrong");
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      "Soal " + item.nomorSoal + " — " + item.ronde;
+
+    const question = document.createElement("p");
+    question.textContent = item.pertanyaan;
+
+    const studentAnswer = document.createElement("p");
+    studentAnswer.textContent = "Jawaban kamu: " + item.jawabanSiswa;
+
+    studentAnswer.className =
+      item.benar ? "correct-text" : "wrong-text";
+
+    const correctAnswer = document.createElement("p");
+    correctAnswer.textContent =
+      "Jawaban benar: " + item.jawabanBenar;
+
+    const point = document.createElement("p");
+    point.textContent = "Poin diperoleh: " + item.poinDiperoleh;
+
+    const explanation = document.createElement("p");
+    explanation.textContent = "💡 " + item.feedback;
+
+    review.append(
+      heading,
+      question,
+      studentAnswer,
+      correctAnswer,
+      point,
+      explanation
+    );
+
+    container.appendChild(review);
+  });
+}
+
+
+/* ==========================================
+   SIMPAN HASIL KE FIRESTORE
+========================================== */
+
+async function saveResult(resultData) {
+  if (!bkindStudent) {
+    throw new Error("Data siswa tidak ditemukan. Silakan login kembali.");
+  }
+
+  const payload = {
+    siswaUid: bkindStudent.uid,
+    namaSiswa: bkindStudent.fullName,
+    kelasSiswa: bkindStudent.className,
+
+    namaLayanan: QUIZ_CONFIG.namaLayanan,
+    materi: QUIZ_CONFIG.materi,
+    quizId: QUIZ_CONFIG.quizId,
+
+    skor: resultData.skor,
+    totalSoal: QUIZ_CONFIG.totalSoal,
+    jawabanBenar: resultData.jawabanBenar,
+    jawabanSalah: resultData.jawabanSalah,
+    persentase: resultData.persentase,
+
+    comboTerbaik: resultData.comboTerbaik,
+    durasiDetik: resultData.durasiDetik,
+
+    jawabanPerSoal: answerHistory,
+
+    selesaiPada: serverTimestamp(),
+    sumber: QUIZ_CONFIG.sumber
+  };
+
+  await addDoc(
+    collection(db, QUIZ_CONFIG.collection),
+    payload
+  );
+}
+
+
+/* ==========================================
+   HASIL AKHIR QUIZ
+========================================== */
+
+async function fin() {
+  durationSeconds = Math.max(
+    0,
+    Math.floor((Date.now() - startTime) / 1000)
+  );
+
+  const total = ALL.length;
+  const wrong = total - right;
+  const percentage = Math.round((right / total) * 100);
+
+  let emoji;
+  let title;
+  let message;
+
+  if (percentage >= 80) {
+    emoji = "🏆";
+    title = "Master Perencana Masa Depan!";
+    message =
+      "Keren! Kamu memahami berbagai faktor dalam memilih sekolah lanjutan. Terus pertimbangkan pilihanmu dengan matang!";
+  } else if (percentage >= 50) {
+    emoji = "🌟";
+    title = "Remaja Cerdas!";
+    message =
+      "Bagus! Kamu sudah memahami sebagian besar materi. Pelajari kembali beberapa faktor agar keputusanmu semakin matang.";
+  } else {
+    emoji = "🌱";
+    title = "Si Tunas Belajar";
+    message =
+      "Tidak apa-apa! Setiap proses belajar membutuhkan waktu. Yuk, pelajari kembali materinya dan coba lagi!";
+  }
+
+  $("em").textContent = emoji;
+  $("tt").textContent = title;
+
+  $("scoreValue").textContent = pts;
+  $("percentValue").textContent = percentage + "%";
+  $("rightValue").textContent = right;
+  $("wrongValue").textContent = wrong;
+  $("bestValue").textContent = best;
+  $("durationValue").textContent = formatDuration(durationSeconds);
+
+  $("resultName").textContent = bkindStudent.fullName;
+  $("resultClass").textContent = bkindStudent.className;
+  $("ms").textContent = message;
+
+  renderReview();
+  show("end");
+
+  $("saveStatus").textContent = "Menyimpan hasil kuis...";
+  $("saveStatus").style.color = "var(--ink)";
+
+  try {
+    await saveResult({
+      skor: pts,
+      jawabanBenar: right,
+      jawabanSalah: wrong,
+      persentase: percentage,
+      comboTerbaik: best,
+      durasiDetik: durationSeconds
+    });
+
+    $("saveStatus").textContent =
+      "✅ Hasil kuis berhasil disimpan! Guru BK dapat melihat hasil dan rekap jawaban kamu melalui dashboard.";
+
+    $("saveStatus").style.color = "var(--tl)";
+
+  } catch (error) {
+    console.error("Gagal menyimpan hasil Quiz 11:", error);
+
+    $("saveStatus").textContent =
+      "⚠️ Hasil kuis belum berhasil disimpan. Periksa koneksi internet atau hubungi Guru BK.";
+
+    $("saveStatus").style.color = "var(--bad)";
+  }
+
+  window.scrollTo(0, 0);
+}
+
+
+/* ==========================================
+   NAVIGASI QUIZ
+========================================== */
+
+$("go").addEventListener("click", begin);
+
+$("next").addEventListener("click", () => {
+  i++;
+
+  if (i < ALL.length) {
+    load();
+  } else {
+    fin();
+  }
+});
+
+
+/* ==========================================
+   KEMBALI KE BERANDA
+========================================== */
+
+$("again").addEventListener("click", () => {
+  if (!bkindStudent) {
+    show("login");
+    return;
+  }
+
+  $("studentName").textContent = bkindStudent.fullName;
+  $("studentClass").textContent = bkindStudent.className;
+
+  show("welcome");
+  window.scrollTo(0, 0);
+});
+
+
+/* ==========================================
+   LOGOUT
+========================================== */
+
+async function logout() {
+  try {
+    await signOut(auth);
+
+    bkindStudent = null;
+
+    $("loginForm").reset();
+    $("loginError").textContent = "";
+
+    show("login");
+    window.scrollTo(0, 0);
+
+  } catch (error) {
+    alert("Gagal logout: " + error.message);
+  }
+}
+
+$("logoutWelcome").addEventListener("click", logout);
+$("logoutEnd").addEventListener("click", logout);
+
+</script>
+</body>
+</html>

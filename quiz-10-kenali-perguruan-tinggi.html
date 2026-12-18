@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Seru: Kenali Perguruan Tinggi 🎓</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<style>
+:root{
+ --bg:#f5f1e8;
+ --card:#fffdf8;
+ --ink:#24344d;
+ --navy:#263b5b;
+ --gold:#e8b84a;
+ --blue:#5c8db8;
+ --green:#36a58c;
+ --bad:#e76b70;
+ --soft:#e9e2d3;
+ box-sizing:border-box;
+ padding-top:env(safe-area-inset-top,0px);
+ padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  --bg:#172438;
+  --card:#263b5b;
+  --ink:#fffdf8;
+  --navy:#e8b84a;
+  --soft:#3a4d68;
+ }
+}
+
+:root[data-theme="dark"]{
+ --bg:#172438;
+ --card:#263b5b;
+ --ink:#fffdf8;
+ --navy:#e8b84a;
+ --soft:#3a4d68;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font-family:"Trebuchet MS",Verdana,sans-serif;
+ display:flex;
+ justify-content:center;
+ min-height:100vh;
+}
+
+.wrap{
+ width:100%;
+ max-width:680px;
+ padding:20px 14px;
+}
+
+.card{
+ background:var(--card);
+ border-radius:24px;
+ padding:22px;
+ box-shadow:0 7px 0 rgba(0,0,0,.10);
+ text-align:center;
+ border:1px solid rgba(232,184,74,.3);
+}
+
+h1{
+ margin:5px 0 10px;
+ font-size:26px;
+ color:var(--navy);
+}
+
+h2{
+ color:var(--navy);
+ font-size:20px;
+ margin:12px 0;
+}
+
+.big{
+ font-size:60px;
+ animation:bounce 1.2s infinite;
+}
+
+@keyframes bounce{
+ 50%{transform:translateY(-9px)}
+}
+
+@keyframes pop{
+ 0%{transform:scale(.85)}
+ 100%{transform:scale(1)}
+}
+
+@keyframes shake{
+ 25%{transform:translateX(-8px)}
+ 75%{transform:translateX(8px)}
+}
+
+.step{
+ display:inline-block;
+ background:var(--gold);
+ color:#24344d;
+ border-radius:999px;
+ padding:5px 15px;
+ font-weight:bold;
+ font-size:14px;
+}
+
+.top{
+ display:flex;
+ justify-content:space-between;
+ font-weight:bold;
+ gap:8px;
+ flex-wrap:wrap;
+ font-size:14px;
+}
+
+.rd{
+ font-weight:bold;
+ color:var(--green);
+ font-size:15px;
+}
+
+.bar{
+ height:12px;
+ background:var(--soft);
+ border-radius:8px;
+ overflow:hidden;
+ margin:12px 0;
+}
+
+.bar i{
+ display:block;
+ height:100%;
+ background:var(--gold);
+ width:0;
+ transition:width .4s;
+}
+
+.q{
+ font-size:20px;
+ font-weight:bold;
+ margin:18px 0;
+ line-height:1.5;
+}
+
+.opt{
+ display:block;
+ width:100%;
+ margin:10px 0;
+ padding:14px;
+ border:2px solid var(--gold);
+ background:transparent;
+ color:var(--ink);
+ border-radius:15px;
+ font-size:16px;
+ font-family:inherit;
+ cursor:pointer;
+ text-align:left;
+ line-height:1.4;
+}
+
+.opt.mf{
+ text-align:center;
+ font-size:18px;
+ font-weight:bold;
+}
+
+.opt:hover:not(:disabled){
+ background:var(--gold);
+ color:#24344d;
+}
+
+.opt.ok{
+ background:var(--green);
+ border-color:var(--green);
+ color:#fff;
+ animation:pop .3s;
+}
+
+.opt.bad{
+ background:var(--bad);
+ border-color:var(--bad);
+ color:#fff;
+ animation:shake .4s;
+}
+
+.btn{
+ background:var(--navy);
+ color:#fff;
+ border:0;
+ border-radius:999px;
+ padding:14px 28px;
+ font-size:17px;
+ font-weight:bold;
+ font-family:inherit;
+ cursor:pointer;
+ margin-top:12px;
+ box-shadow:0 4px 0 rgba(0,0,0,.15);
+}
+
+.btn:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+}
+
+.btn.ghost{
+ background:transparent;
+ color:var(--ink);
+ box-shadow:none;
+ border:2px solid var(--gold);
+ font-size:14px;
+ padding:10px 20px;
+}
+
+.hide{display:none!important}
+
+.fb{
+ min-height:48px;
+ margin-top:10px;
+ font-size:15px;
+ line-height:1.5;
+}
+
+.login-input{
+ display:block;
+ width:100%;
+ padding:14px 15px;
+ margin:10px 0;
+ border:2px solid var(--gold);
+ border-radius:13px;
+ background:transparent;
+ color:var(--ink);
+ font-family:inherit;
+ font-size:16px;
+ outline:none;
+}
+
+.login-input:focus{
+ border-color:var(--blue);
+}
+
+.login-input::placeholder{
+ color:var(--ink);
+ opacity:.6;
+}
+
+.login-note{
+ font-size:13px;
+ line-height:1.5;
+}
+
+.error{
+ color:var(--bad);
+ font-size:14px;
+ min-height:22px;
+ margin:8px 0;
+}
+
+.student-info{
+ font-size:14px;
+ margin:10px 0;
+ opacity:.85;
+}
+
+.welcome-box{
+ background:var(--soft);
+ padding:14px;
+ border-radius:15px;
+ margin:15px 0;
+ line-height:1.6;
+}
+
+.result-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ margin:18px 0;
+}
+
+.result-box{
+ background:var(--soft);
+ border-radius:15px;
+ padding:14px 8px;
+}
+
+.result-number{
+ display:block;
+ font-size:25px;
+ font-weight:bold;
+ color:var(--navy);
+ margin-bottom:5px;
+}
+
+.result-label{
+ font-size:12px;
+}
+
+.result-percent{
+ font-size:30px;
+ font-weight:bold;
+ color:var(--green);
+ margin:10px 0;
+}
+
+.recap{
+ text-align:left;
+ margin-top:20px;
+}
+
+.recap-item{
+ border:1px solid var(--soft);
+ border-radius:14px;
+ padding:13px;
+ margin:10px 0;
+ background:var(--card);
+ font-size:14px;
+ line-height:1.6;
+}
+
+.recap-item.correct{
+ border-left:5px solid var(--green);
+}
+
+.recap-item.incorrect{
+ border-left:5px solid var(--bad);
+}
+
+.recap-title{
+ font-weight:bold;
+ margin-bottom:6px;
+}
+
+.recap-status{
+ font-weight:bold;
+ margin-bottom:5px;
+}
+
+.status-correct{color:var(--green)}
+.status-incorrect{color:var(--bad)}
+
+.save-status{
+ font-size:14px;
+ line-height:1.5;
+ margin:14px 0;
+}
+
+.footer-note{
+ font-size:12px;
+ opacity:.7;
+ margin-top:15px;
+}
+
+@media(max-width:450px){
+ .card{padding:17px}
+ h1{font-size:23px}
+ .q{font-size:18px}
+ .top{font-size:12px}
+ .result-number{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+ <!-- LOGIN -->
+ <div id="login" class="card">
+  <div class="big">🎓</div>
+  <h1>Selamat Datang!</h1>
+  <p>Siap mengenal dunia perguruan tinggi dan merencanakan masa depanmu?</p>
+
+  <form id="loginForm">
+   <input
+    class="login-input"
+    id="email"
+    type="email"
+    placeholder="Email siswa"
+    autocomplete="username"
+    required
+   >
+
+   <input
+    class="login-input"
+    id="password"
+    type="password"
+    placeholder="Password"
+    autocomplete="current-password"
+    required
+   >
+
+   <p id="loginError" class="error"></p>
+
+   <button class="btn" id="loginBtn" type="submit">
+    Masuk & Mulai 🔐
+   </button>
+  </form>
+
+  <p class="login-note">
+   Gunakan akun siswa yang sudah didaftarkan oleh Guru BK.
+  </p>
+ </div>
+
+ <!-- HALAMAN SAMBUTAN -->
+ <div id="vid" class="card hide">
+  <div class="big">🎓</div>
+  <h1>Kuis Seru: Kenali Perguruan Tinggi!</h1>
+
+  <div class="welcome-box">
+   <p id="welcomeText"></p>
+   <p>
+    Yuk, uji pengetahuanmu tentang universitas, politeknik,
+    akreditasi, beasiswa, dan cara memilih jurusan!
+   </p>
+  </div>
+
+  <p>
+   2 ronde: Mitos atau Fakta (8 soal) dan Pilihan Ganda (6 soal).
+   Kumpulkan poin dan combo ya! 🔥
+  </p>
+
+  <button class="btn" id="go">Mulai Kuis 🎮</button>
+ </div>
+
+ <!-- HALAMAN KUIS -->
+ <div id="game" class="card hide">
+  <span class="step">🎓 Kenali Masa Depanmu</span>
+
+  <div class="student-info" id="studentInfo"></div>
+
+  <div class="top">
+   <span id="rd" class="rd"></span>
+   <span id="no"></span>
+   <span id="cb">🔥 0</span>
+   <span id="pts">⭐ 0</span>
+  </div>
+
+  <div class="bar"><i id="bar"></i></div>
+
+  <div class="q" id="q"></div>
+
+  <div id="opts"></div>
+
+  <div class="fb" id="fb"></div>
+
+  <button class="btn hide" id="next">
+   Lanjut ➡️
+  </button>
+ </div>
+
+ <!-- HALAMAN HASIL DAN REKAP -->
+ <div id="end" class="card hide">
+
+  <div class="big" id="em"></div>
+
+  <h1 id="tt"></h1>
+
+  <p id="ms"></p>
+
+  <div class="welcome-box">
+   <strong>🎓 Rekap Hasil Kuis Kamu</strong>
+   <p id="resultStudent"></p>
+  </div>
+
+  <div class="result-percent" id="percentage">0%</div>
+  <p>Persentase jawaban benar</p>
+
+  <div class="result-grid">
+
+   <div class="result-box">
+    <span class="result-number" id="resultScore">0</span>
+    <span class="result-label">Total Skor</span>
+   </div>
+
+   <div class="result-box">
+    <span class="result-number" id="resultRight">0</span>
+    <span class="result-label">Jawaban Benar</span>
+   </div>
+
+   <div class="result-box">
+    <span class="result-number" id="resultWrong">0</span>
+    <span class="result-label">Jawaban Salah</span>
+   </div>
+
+   <div class="result-box">
+    <span class="result-number" id="resultCombo">0</span>
+    <span class="result-label">Combo Terbaik 🔥</span>
+   </div>
+
+   <div class="result-box">
+    <span class="result-number" id="resultDuration">0</span>
+    <span class="result-label">Durasi (detik)</span>
+   </div>
+
+   <div class="result-box">
+    <span class="result-number" id="resultTotal">14</span>
+    <span class="result-label">Total Soal</span>
+   </div>
+
+  </div>
+
+  <div class="recap">
+   <h2>📋 Rincian Jawaban</h2>
+   <p class="login-note">
+    Lihat kembali jawabanmu dan pelajari penjelasan setiap soal.
+   </p>
+   <div id="recapList"></div>
+  </div>
+
+  <div id="saveStatus" class="save-status">
+   ⏳ Menyimpan hasil kuis...
+  </div>
+
+  <button class="btn" id="again">
+   Main Lagi 🔁
+  </button>
+
+  <button class="btn ghost" id="logout">
+   Keluar
+  </button>
+
+  <p class="footer-note">
+   Terus kenali potensimu dan persiapkan masa depanmu! ✨
+  </p>
+
+ </div>
+
+</div>
+
+<script type="module">
+
+/* ======================================
+   1. FIREBASE IMPORT
+====================================== */
+
+import {
+ initializeApp,
+ getApps,
+ getApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ collection,
+ addDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* ======================================
+   2. FIREBASE CONFIGURATION
+====================================== */
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBvtTYOC9DMjMqhX_qGuJXGl-C4jfleM-I",
+ authDomain: "bkind-website.firebaseapp.com",
+ projectId: "bkind-website",
+ storageBucket: "bkind-website.firebasestorage.app",
+ messagingSenderId: "809783005187",
+ appId: "1:809783005187:web:7af7435e876170a406fe36"
+};
+
+const app = getApps().length
+ ? getApp()
+ : initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+/* ======================================
+   3. IDENTITAS QUIZ 10
+====================================== */
+
+const NAMA_LAYANAN =
+ "Kuis Seru: Kenali Perguruan Tinggi!";
+
+const MATERI =
+ "Mengenal Perguruan Tinggi, Universitas, Institut, Politeknik, Jenjang Pendidikan, Akreditasi, Beasiswa, Pemilihan Jurusan, dan Jalur Masuk Perguruan Tinggi";
+
+const QUIZ_ID =
+ "quiz_10_kenali_perguruan_tinggi";
+
+const SUMBER =
+ "bkind_quiz_10";
+
+const TOTAL_SOAL = 14;
+
+
+/* ======================================
+   4. DATA SOAL ASLI QUIZ 10
+====================================== */
+
+const MF=[
+["Universitas biasanya memiliki banyak bidang ilmu atau fakultas.",true,"Fakta. Universitas menyelenggarakan pendidikan dalam berbagai rumpun ilmu."],
+["Politeknik menekankan pendidikan vokasi dengan banyak praktik.",true,"Fakta. Politeknik menyiapkan lulusan yang siap bekerja lewat pembelajaran praktik."],
+["Semua perguruan tinggi negeri pasti lebih baik daripada semua perguruan tinggi swasta.",false,"Mitos. Kualitas tiap kampus berbeda-beda. Periksa akreditasi dan program studinya, bukan hanya statusnya."],
+["Akreditasi adalah salah satu hal penting yang perlu dicek saat memilih perguruan tinggi.",true,"Fakta. Akreditasi menunjukkan hasil penilaian mutu kampus atau program studi."],
+["Memilih jurusan hanya karena ikut-ikutan teman adalah cara terbaik.",false,"Mitos. Pilihan sebaiknya sesuai minat, kemampuan, dan tujuan karier kamu sendiri."],
+["Ada beasiswa yang bisa dicari untuk membantu biaya kuliah.",true,"Fakta. Banyak beasiswa dari pemerintah, kampus, maupun lembaga lain."],
+["Informasi jalur masuk kampus tidak pernah berubah dari tahun ke tahun.",false,"Mitos. Aturan seleksi bisa berubah, jadi selalu cek informasi resmi terbaru."],
+["Brosur, website resmi, dan pameran pendidikan adalah sumber informasi perguruan tinggi.",true,"Fakta. Sumber resmi membantu kamu mendapat informasi yang akurat."]
+].map((x,k)=>({
+ id:"q"+(k+1),
+ r:1,
+ q:x[0],
+ o:["🙅 Mitos","✅ Fakta"],
+ a:x[1]?1:0,
+ e:x[2],
+ fixed:true
+}));
+
+const TB=[
+{q:"Perguruan tinggi yang khusus menyelenggarakan pendidikan vokasi dan banyak praktik adalah… 🛠️",a:"Politeknik",w:["Universitas","Sekolah Tinggi","Institut"],e:"Politeknik berfokus pada pendidikan vokasi."},
+{q:"Jenjang pendidikan tinggi setelah sarjana (S1) adalah… 🎓",a:"Magister (S2)",w:["Diploma 1","SMA","SMP"],e:"Urutannya sarjana, magister, lalu doktor."},
+{q:"Hal yang perlu dicek untuk menilai mutu program studi adalah… ✅",a:"Akreditasinya",w:["Warna gedungnya","Jumlah tempat parkirnya","Nama gerbangnya"],e:"Akreditasi menunjukkan penilaian mutu secara resmi."},
+{q:"Cara tepat memilih jurusan adalah… 🧭",a:"Menyesuaikan dengan minat, kemampuan, dan prospek karier",w:["Ikut pilihan teman","Memilih yang paling gampang masuk saja","Memilih yang terkenal tanpa cari tahu"],e:"Pilihan yang cocok membuat kuliah lebih bermakna."},
+{q:"Sumber informasi paling tepat tentang jalur masuk kampus adalah… 🌐",a:"Website resmi kampus atau panitia seleksi",w:["Rumor di media sosial","Cerita yang belum jelas","Tebakan teman"],e:"Sumber resmi memberi informasi yang akurat dan terbaru."},
+{q:"Mengapa perlu mencari informasi perguruan tinggi sejak dini? 🔍",a:"Agar bisa menyiapkan diri dan membuat pilihan yang matang",w:["Supaya bisa langsung kuliah tanpa seleksi","Supaya tidak perlu belajar lagi","Supaya semua pilihan pasti diterima"],e:"Persiapan lebih awal membuat pilihanmu lebih terarah."}
+].map((x,k)=>({
+ id:"q"+(k+9),
+ r:2,
+ q:x.q,
+ o:null,
+ a:x.a,
+ w:x.w,
+ e:x.e,
+ fixed:false
+}));
+
+const ALL=[...MF,...TB];
+
+
+/* ======================================
+   5. STATE DAN ELEMENT
+====================================== */
+
+const $=id=>document.getElementById(id);
+
+let bkindStudent=null;
+
+let startTime=0;
+
+let i=0;
+let pts=0;
+let combo=0;
+let best=0;
+let locked=false;
+let right=0;
+
+let jawabanPerSoal=[];
+
+let isSaving=false;
+let lastSavedResult=null;
+
+function show(id){
+ ["login","vid","game","end"].forEach(k=>{
+  $(k).classList.toggle("hide",k!==id);
+ });
+}
+
+
+/* ======================================
+   6. LOGIN FIREBASE
+====================================== */
+
+function authErrorMessage(error){
+
+ const code=error?.code||"";
+
+ if([
+  "auth/invalid-credential",
+  "auth/wrong-password",
+  "auth/user-not-found"
+ ].includes(code)){
+  return "Email atau password tidak sesuai.";
+ }
+
+ if(code==="auth/invalid-email"){
+  return "Format email tidak valid.";
+ }
+
+ if(code==="auth/too-many-requests"){
+  return "Terlalu banyak percobaan login. Coba lagi nanti.";
+ }
+
+ if(code==="auth/network-request-failed"){
+  return "Koneksi internet bermasalah. Silakan coba lagi.";
+ }
+
+ return "Login gagal. Silakan coba kembali.";
+}
+
+$("loginForm").addEventListener("submit",async event=>{
+
+ event.preventDefault();
+
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ const btn=$("loginBtn");
+
+ $("loginError").textContent="";
+
+ btn.disabled=true;
+ btn.textContent="Memeriksa akun...";
+
+ try{
+
+  const credential=await signInWithEmailAndPassword(
+   auth,
+   email,
+   password
+  );
+
+  const user=credential.user;
+
+  const profileSnap=await getDoc(
+   doc(db,"users",user.uid)
+  );
+
+  if(!profileSnap.exists()){
+   throw new Error("Profil siswa belum terdaftar. Hubungi Guru BK.");
+  }
+
+  const profile=profileSnap.data();
+
+  if(profile.role!=="siswa"){
+   throw new Error("Akun ini bukan akun siswa.");
+  }
+
+  if(profile.status==="nonaktif"){
+   throw new Error("Akun siswa sedang tidak aktif. Hubungi Guru BK.");
+  }
+
+  if(
+   typeof profile.fullName!=="string"||
+   !profile.fullName.trim()||
+   typeof profile.className!=="string"||
+   !profile.className.trim()
+  ){
+   throw new Error("Data nama atau kelas belum lengkap. Hubungi Guru BK.");
+  }
+
+  bkindStudent={
+   uid:user.uid,
+   email:user.email,
+   fullName:profile.fullName.trim(),
+   className:profile.className.trim()
+  };
+
+  $("welcomeText").textContent=
+   "Halo, "+bkindStudent.fullName+
+   "! Yuk, kenali berbagai pilihan perguruan tinggi dan persiapkan masa depanmu.";
+
+  show("vid");
+
+  window.scrollTo(0,0);
+
+ }catch(error){
+
+  const isProfileError=
+   error.message?.includes("Profil")||
+   error.message?.includes("Akun")||
+   error.message?.includes("Data nama");
+
+  $("loginError").textContent=
+   isProfileError?error.message:authErrorMessage(error);
+
+ }finally{
+
+  btn.disabled=false;
+  btn.textContent="Masuk & Mulai 🔐";
+
+ }
+
+});
+
+
+/* ======================================
+   7. SHUFFLE PILIHAN
+====================================== */
+
+function shuffle(array){
+ return [...array].sort(()=>Math.random()-.5);
+}
+
+
+/* ======================================
+   8. MEMULAI KUIS
+====================================== */
+
+function begin(){
+
+ if(!bkindStudent){
+  show("login");
+  return;
+ }
+
+ i=0;
+ pts=0;
+ combo=0;
+ best=0;
+ right=0;
+ locked=false;
+
+ jawabanPerSoal=[];
+ lastSavedResult=null;
+
+ startTime=Date.now();
+
+ $("studentInfo").textContent=
+  bkindStudent.fullName+" • "+bkindStudent.className;
+
+ show("game");
+
+ load();
+
+ window.scrollTo(0,0);
+
+}
+
+
+/* ======================================
+   9. MENAMPILKAN SOAL
+====================================== */
+
+function load(){
+
+ const d=ALL[i];
+
+ locked=false;
+
+ $("rd").textContent=
+  d.r===1
+   ?"Ronde 1: Mitos atau Fakta"
+   :"Ronde 2: Pilihan Ganda";
+
+ $("no").textContent=(i+1)+"/"+ALL.length;
+
+ $("cb").textContent="🔥 "+combo;
+
+ $("pts").textContent="⭐ "+pts;
+
+ $("bar").style.width=(i/ALL.length*100)+"%";
+
+ $("q").textContent=d.q;
+
+ $("fb").textContent="";
+
+ $("next").classList.add("hide");
+
+ const o=$("opts");
+
+ o.innerHTML="";
+
+ const list=d.fixed
+  ?d.o.map((t,k)=>({t,ok:k===d.a}))
+  :shuffle([d.a,...d.w]).map(t=>({t,ok:t===d.a}));
+
+ list.forEach(x=>{
+
+  const b=document.createElement("button");
+
+  b.className="opt"+(d.fixed?" mf":"");
+
+  b.textContent=x.t;
+
+  b.dataset.ok=x.ok?"1":"";
+
+  b.onclick=()=>pick(b,x.ok);
+
+  o.appendChild(b);
+
+ });
+
+}
+
+
+/* ======================================
+   10. MEMERIKSA JAWABAN
+====================================== */
+
+function pick(btn,ok){
+
+ if(locked)return;
+
+ locked=true;
+
+ const d=ALL[i];
+
+ const buttons=[...document.querySelectorAll(".opt")];
+
+ buttons.forEach(b=>{
+  b.disabled=true;
+  if(b.dataset.ok)b.classList.add("ok");
+ });
+
+ let poin=0;
+
+ if(ok){
+
+  right++;
+
+  combo++;
+
+  best=Math.max(best,combo);
+
+  poin=10+(combo-1)*5;
+
+  pts+=poin;
+
+  $("fb").textContent=
+   "🎉 Benar! +"+poin+" poin. "+d.e;
+
+ }else{
+
+  btn.classList.add("bad");
+
+  combo=0;
+
+  $("fb").textContent=
+   "😅 Belum tepat. "+d.e;
+
+ }
+
+ jawabanPerSoal.push({
+
+  nomorSoal:i+1,
+
+  idSoal:d.id,
+
+  ronde:d.r===1
+   ?"Mitos atau Fakta"
+   :"Pilihan Ganda",
+
+  pertanyaan:d.q,
+
+  jawabanSiswa:btn.textContent,
+
+  jawabanBenar:d.fixed
+   ?d.o[d.a]
+   :d.a,
+
+  benar:ok,
+
+  poinDiperoleh:poin,
+
+  feedback:d.e
+
+ });
+
+ $("cb").textContent="🔥 "+combo;
+
+ $("pts").textContent="⭐ "+pts;
+
+ $("next").textContent=
+  i===ALL.length-1
+   ?"Lihat Hasil 🏆"
+   :"Lanjut ➡️";
+
+ $("next").classList.remove("hide");
+
+}
+
+
+/* ======================================
+   11. REKAP JAWABAN SISWA
+====================================== */
+
+function renderRecap(){
+
+ const container=$("recapList");
+
+ container.innerHTML="";
+
+ jawabanPerSoal.forEach(item=>{
+
+  const box=document.createElement("div");
+
+  box.className=
+   "recap-item "+
+   (item.benar?"correct":"incorrect");
+
+  const title=document.createElement("div");
+
+  title.className="recap-title";
+
+  title.textContent=
+   "Soal "+item.nomorSoal+" • "+item.ronde;
+
+  const question=document.createElement("div");
+
+  question.textContent=item.pertanyaan;
+
+  const status=document.createElement("div");
+
+  status.className=
+   "recap-status "+
+   (item.benar?"status-correct":"status-incorrect");
+
+  status.textContent=
+   item.benar
+    ?"✓ Jawaban Benar"
+    :"✕ Jawaban Belum Tepat";
+
+  const answer=document.createElement("div");
+
+  answer.textContent=
+   "Jawaban kamu: "+item.jawabanSiswa;
+
+  const correctAnswer=document.createElement("div");
+
+  correctAnswer.textContent=
+   "Jawaban benar: "+item.jawabanBenar;
+
+  const points=document.createElement("div");
+
+  points.textContent=
+   "Poin diperoleh: "+item.poinDiperoleh;
+
+  const explanation=document.createElement("div");
+
+  explanation.textContent=
+   "💡 "+item.feedback;
+
+  box.append(
+   title,
+   question,
+   status,
+   answer,
+   correctAnswer,
+   points,
+   explanation
+  );
+
+  container.appendChild(box);
+
+ });
+
+}
+
+
+/* ======================================
+   12. HASIL AKHIR
+====================================== */
+
+async function fin(){
+
+ const percentage=Math.round((right/ALL.length)*100);
+
+ let e,t,m;
+
+ if(percentage>=80){
+
+  e="🏆";
+
+  t="Master Perguruan Tinggi!";
+
+  m="Keren! Kamu memahami banyak hal tentang perguruan tinggi. Terus cari informasi dan persiapkan pilihan masa depanmu!";
+
+ }else if(percentage>=50){
+
+  e="🌟";
+
+  t="Remaja Cerdas!";
+
+  m="Bagus! Kamu sudah memahami dasar-dasar perguruan tinggi. Terus tingkatkan pengetahuanmu dan kenali pilihan jurusan yang sesuai!";
+
+ }else{
+
+  e="🌱";
+
+  t="Si Penjelajah Masa Depan";
+
+  m="Tidak apa-apa! Mengenal perguruan tinggi adalah proses belajar. Yuk, pelajari kembali materinya dan coba lagi!";
+
+ }
+
+ const duration=Math.max(
+  0,
+  Math.floor((Date.now()-startTime)/1000)
+ );
+
+ $("em").textContent=e;
+
+ $("tt").textContent=t;
+
+ $("ms").textContent=m;
+
+ $("resultStudent").textContent=
+  bkindStudent.fullName+
+  " • "+bkindStudent.className;
+
+ $("percentage").textContent=percentage+"%";
+
+ $("resultScore").textContent=pts;
+
+ $("resultRight").textContent=right;
+
+ $("resultWrong").textContent=TOTAL_SOAL-right;
+
+ $("resultCombo").textContent=best;
+
+ $("resultDuration").textContent=duration;
+
+ $("resultTotal").textContent=TOTAL_SOAL;
+
+ $("bar").style.width="100%";
+
+ renderRecap();
+
+ show("end");
+
+ await saveResult(duration);
+
+}
+
+
+/* ======================================
+   13. SIMPAN HASIL FIRESTORE
+====================================== */
+
+async function saveResult(duration){
+
+ if(isSaving||lastSavedResult)return;
+
+ isSaving=true;
+
+ $("saveStatus").textContent=
+  "⏳ Menyimpan hasil kuis...";
+
+ try{
+
+  if(!bkindStudent){
+   throw new Error("Data siswa tidak ditemukan. Silakan login kembali.");
+  }
+
+  const resultData={
+
+   siswaUid:bkindStudent.uid,
+
+   namaSiswa:bkindStudent.fullName,
+
+   kelasSiswa:bkindStudent.className,
+
+   namaLayanan:"Kuis Seru: Kenali Perguruan Tinggi!",
+
+   materi:"Mengenal Perguruan Tinggi, Universitas, Institut, Politeknik, Jenjang Pendidikan, Akreditasi, Beasiswa, Pemilihan Jurusan, dan Jalur Masuk Perguruan Tinggi",
+
+   quizId:"quiz_10_kenali_perguruan_tinggi",
+
+   skor:pts,
+
+   totalSoal:TOTAL_SOAL,
+
+   jawabanBenar:right,
+
+   jawabanSalah:TOTAL_SOAL-right,
+
+   persentase:Math.round((right/TOTAL_SOAL)*100),
+
+   comboTerbaik:best,
+
+   durasiDetik:duration,
+
+   jawabanPerSoal:jawabanPerSoal,
+
+   selesaiPada:serverTimestamp(),
+
+   sumber:"bkind_quiz_10"
+
+  };
+
+  const saved=await addDoc(
+   collection(db,"hasil_quiz_10"),
+   resultData
+  );
+
+  lastSavedResult=saved.id;
+
+  $("saveStatus").textContent=
+   "✅ Hasil kuis berhasil disimpan. Terima kasih sudah belajar!";
+
+ }catch(error){
+
+  console.error("Gagal menyimpan hasil Quiz 10:",error);
+
+  $("saveStatus").textContent=
+   "⚠️ Hasil belum berhasil disimpan. Periksa koneksi internet atau hubungi Guru BK. Silakan jangan tutup halaman ini dahulu.";
+
+ }finally{
+
+  isSaving=false;
+
+ }
+
+}
+
+
+/* ======================================
+   14. NAVIGASI KUIS
+====================================== */
+
+$("go").onclick=begin;
+
+$("again").onclick=begin;
+
+$("next").onclick=()=>{
+
+ i++;
+
+ if(i<ALL.length){
+  load();
+ }else{
+  fin();
+ }
+
+};
+
+
+/* ======================================
+   15. LOGOUT
+====================================== */
+
+$("logout").onclick=async()=>{
+
+ try{
+
+  await signOut(auth);
+
+  bkindStudent=null;
+
+  $("loginForm").reset();
+
+  $("loginError").textContent="";
+
+  show("login");
+
+  window.scrollTo(0,0);
+
+ }catch(error){
+
+  $("saveStatus").textContent=
+   "Gagal keluar: "+error.message;
+
+ }
+
+};
+
+</script>
+</body>
+</html>

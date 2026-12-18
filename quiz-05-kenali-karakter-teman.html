@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Seru: Kenali Karakter Teman 🎭</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<style>
+:root{
+--bg:#fff7e8;--card:#fff;--ink:#3d2c5a;
+--pk:#ff6fa5;--tl:#2ec4b6;--yl:#ffd166;
+--bad:#ff6b6b;box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);
+padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--bg:#2a1f3d;--card:#3d2c5a;--ink:#fff7e8}
+}
+:root[data-theme="dark"]{--bg:#2a1f3d;--card:#3d2c5a;--ink:#fff7e8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font-family:"Trebuchet MS",Verdana,sans-serif;
+display:flex;justify-content:center;min-height:100vh
+}
+.wrap{width:100%;max-width:640px;padding:18px 14px}
+.card{
+background:var(--card);border-radius:24px;padding:20px;
+box-shadow:0 6px 0 rgba(0,0,0,.12);text-align:center
+}
+h1{margin:4px 0 8px;font-size:26px;color:var(--pk)}
+.step{
+display:inline-block;background:var(--yl);color:#3d2c5a;
+border-radius:999px;padding:4px 14px;font-weight:bold;font-size:14px
+}
+.big{font-size:60px;animation:bounce 1.2s infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.top{display:flex;justify-content:space-between;font-weight:bold;gap:8px;flex-wrap:wrap}
+.bar{height:12px;background:rgba(0,0,0,.12);border-radius:8px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--tl);width:0;transition:width .4s}
+.rd{font-weight:bold;color:var(--tl);font-size:15px}
+.q{font-size:20px;font-weight:bold;margin:14px 0}
+.opt{
+display:block;width:100%;margin:9px 0;padding:14px;
+border:3px solid var(--yl);background:transparent;color:var(--ink);
+border-radius:16px;font-size:16px;font-family:inherit;
+cursor:pointer;text-align:left
+}
+.opt.mf{text-align:center;font-size:19px;font-weight:bold}
+.opt:hover:not(:disabled){background:var(--yl);color:#3d2c5a}
+.opt.ok{background:var(--tl);border-color:var(--tl);color:#fff;animation:pop .3s}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .4s}
+.btn{
+background:var(--pk);color:#fff;border:0;border-radius:999px;
+padding:14px 30px;font-size:18px;font-weight:bold;
+font-family:inherit;cursor:pointer;margin-top:12px;
+box-shadow:0 4px 0 rgba(0,0,0,.2)
+}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.ghost{
+background:transparent;color:var(--ink);box-shadow:none;
+border:2px solid var(--yl);font-size:15px;padding:10px 20px
+}
+.fb{min-height:48px;margin-top:8px;font-size:15px}
+.hide{display:none}
+.cta{animation:bounce 1s infinite}
+.login-input{
+width:100%;padding:14px 16px;margin:8px 0;
+border:2px solid var(--yl);border-radius:14px;
+font-size:16px;font-family:inherit;
+background:transparent;color:var(--ink);outline:none
+}
+.login-input:focus{border-color:var(--pk)}
+.login-note{font-size:13px;opacity:.8;margin-top:12px}
+.status{font-size:14px;min-height:22px;margin-top:10px;color:var(--bad)}
+.status.success{color:var(--tl)}
+.student-info{
+background:rgba(46,196,182,.12);border-radius:14px;
+padding:10px;margin:12px 0;font-size:14px
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+ <!-- LOGIN -->
+ <div id="login" class="card">
+  <div class="big">🎭</div>
+  <h1>Selamat Datang!</h1>
+  <p>Masuk terlebih dahulu untuk mengikuti Kuis Seru: Kenali Karakter Teman!</p>
+
+  <form id="loginForm">
+   <input class="login-input" id="email" type="email"
+    placeholder="Email akun BKind" required autocomplete="username">
+
+   <input class="login-input" id="password" type="password"
+    placeholder="Password" required autocomplete="current-password">
+
+   <button class="btn" id="loginBtn" type="submit">Masuk & Mulai 🎮</button>
+  </form>
+
+  <p class="login-note">Gunakan akun siswa BKind yang sudah terdaftar.</p>
+  <div id="loginStatus" class="status" role="status"></div>
+ </div>
+
+ <!-- INTRO -->
+ <div id="vid" class="card hide">
+  <div class="big">🎭</div>
+  <h1>Kuis Seru: Kenali Karakter Teman!</h1>
+  <div class="student-info" id="welcomeStudent"></div>
+  <p>2 ronde: Mitos atau Fakta (8 soal) dan Pilihan Ganda (6 soal). Kumpulkan poin dan combo ya! 🔥</p>
+  <button class="btn" id="go">Mulai Kuis 🎮</button>
+ </div>
+
+ <!-- GAME -->
+ <div id="game" class="card hide">
+  <span class="step">Main Kuis 🎮</span>
+  <div class="top">
+   <span id="rd" class="rd"></span>
+   <span id="no"></span>
+   <span id="cb">🔥 0</span>
+   <span id="pts">⭐ 0</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="q" id="q"></div>
+  <div id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <button class="btn hide" id="next">Lanjut ➡️</button>
+ </div>
+
+ <!-- RESULT -->
+ <div id="end" class="card hide">
+  <div class="big" id="em"></div>
+  <h1 id="tt"></h1>
+  <p id="sc"></p>
+  <p id="ms"></p>
+  <div id="saveStatus" class="status"></div>
+  <button class="btn" id="again">Main Lagi 🔁</button>
+ </div>
+
+</div>
+
+<script type="module">
+import { initializeApp, getApps, getApp }
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth, signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore, doc, getDoc, collection, addDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+ apiKey: "AIzaSyBvtTYOC9DMjMqhX_qGuJXGl-C4jfleM-I",
+ authDomain: "bkind-website.firebaseapp.com",
+ projectId: "bkind-website",
+ storageBucket: "bkind-website.firebasestorage.app",
+ messagingSenderId: "809783005187",
+ appId: "1:809783005187:web:7af7435e876170a406fe36"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* DATA SISWA */
+let bkindStudent = null;
+
+/* LOGIN */
+const $ = id => document.getElementById(id);
+
+$("loginForm").addEventListener("submit", async (event) => {
+ event.preventDefault();
+
+ const email = $("email").value.trim();
+ const password = $("password").value;
+ const loginBtn = $("loginBtn");
+ const status = $("loginStatus");
+
+ loginBtn.disabled = true;
+ loginBtn.textContent = "Memeriksa akun...";
+ status.textContent = "";
+ status.className = "status";
+
+ try {
+  const credential = await signInWithEmailAndPassword(auth,email,password);
+  const user = credential.user;
+
+  const profileSnap = await getDoc(doc(db,"users",user.uid));
+
+  if (!profileSnap.exists()) {
+   throw new Error("Profil siswa belum terdaftar. Hubungi Guru BK.");
+  }
+
+  const profile = profileSnap.data();
+
+  if (profile.role !== "siswa") {
+   throw new Error("Akun ini bukan akun siswa.");
+  }
+
+  if (profile.status === "nonaktif") {
+   throw new Error("Akun siswa sedang tidak aktif. Hubungi Guru BK.");
+  }
+
+  if (
+   typeof profile.fullName !== "string" || !profile.fullName.trim() ||
+   typeof profile.className !== "string" || !profile.className.trim()
+  ) {
+   throw new Error("Data nama atau kelas belum lengkap. Hubungi Guru BK.");
+  }
+
+  bkindStudent = {
+   uid:user.uid,
+   email:user.email,
+   fullName:profile.fullName,
+   className:profile.className
+  };
+
+  $("welcomeStudent").textContent =
+   "Halo, " + bkindStudent.fullName + "! 🌷 | Kelas " + bkindStudent.className;
+
+  $("login").classList.add("hide");
+  $("vid").classList.remove("hide");
+  window.scrollTo(0,0);
+
+ } catch(error) {
+  console.error(error);
+
+  let message = error.message;
+
+  if ([
+   "auth/invalid-credential",
+   "auth/wrong-password",
+   "auth/user-not-found"
+  ].includes(error.code)) {
+   message = "Email atau password tidak sesuai.";
+  } else if (error.code === "auth/invalid-email") {
+   message = "Format email tidak valid.";
+  } else if (error.code === "auth/too-many-requests") {
+   message = "Terlalu banyak percobaan login. Coba lagi nanti.";
+  } else if (error.code === "auth/network-request-failed") {
+   message = "Koneksi internet bermasalah. Silakan coba lagi.";
+  }
+
+  status.textContent = message;
+ } finally {
+  loginBtn.disabled = false;
+  loginBtn.textContent = "Masuk & Mulai 🎮";
+ }
+});
+
+/* SOAL RONDE 1: MITOS ATAU FAKTA */
+const MF=[
+["Introvert artinya pemalu dan tidak punya teman.",false,"Mitos. Introvert mendapat energi dari waktu tenang, dan bisa punya teman dekat yang akrab."],
+["Ekstrovert biasanya mendapat energi saat bersama banyak orang.",true,"Fakta. Berinteraksi dengan banyak orang membuat ekstrovert bersemangat."],
+["Ambivert adalah orang yang punya ciri introvert dan ekstrovert sekaligus.",true,"Fakta. Ambivert berada di tengah-tengah spektrum."],
+["Ekstrovert pasti lebih baik daripada introvert.",false,"Mitos. Tidak ada karakter yang lebih baik. Semua punya kelebihan masing-masing."],
+["Temperamen adalah kecenderungan dasar seseorang dalam bereaksi terhadap lingkungan.",true,"Fakta. Temperamen menggambarkan kecenderungan, bukan seluruh diri kita."],
+["Tipe temperamen menentukan seluruh nasib dan sikap kita.",false,"Mitos. Tipe temperamen hanya gambaran kecenderungan. Sikap tetap bisa dilatih dan dipilih."],
+["Dalam kelompok, peran yang berbeda-beda bisa saling melengkapi.",true,"Fakta. Pemimpin, pendengar, penghibur, dan pemikir sama-sama dibutuhkan."],
+["Teman yang karakternya berbeda dari kita sebaiknya dijauhi.",false,"Mitos. Perbedaan justru bisa membuat kita belajar hal baru."]
+].map((x,index)=>({
+ idSoal:"Q5_MF_"+(index+1),
+ r:1,q:x[0],o:["🙅 Mitos","✅ Fakta"],
+ a:x[1]?1:0,e:x[2],fixed:true
+}));
+
+/* SOAL RONDE 2: PILIHAN GANDA */
+const TB=[
+{q:"Orang yang mendapat energi dari waktu tenang sendirian disebut… 🔋",a:"Introvert",w:["Ekstrovert","Sanguinis","Koleris"],e:"Introvert mengisi energi lewat waktu tenang."},
+{q:"Tipe temperamen yang ceria, supel, dan suka berteman disebut… ☀️",a:"Sanguinis",w:["Melankolis","Plegmatis","Koleris"],e:"Sanguinis dikenal ceria dan mudah bergaul."},
+{q:"Tipe temperamen yang tegas, suka memimpin, dan berorientasi tujuan adalah… ⭐",a:"Koleris",w:["Plegmatis","Melankolis","Sanguinis"],e:"Koleris cenderung tegas dan fokus pada tujuan."},
+{q:"Teman bertipe melankolis biasanya… ☁️",a:"Teliti dan perasa",w:["Selalu ribut dan impulsif","Tidak peduli apa pun","Suka memerintah semua orang"],e:"Melankolis cenderung teliti dan peka perasaan."},
+{q:"Sikap terbaik terhadap teman yang karakternya berbeda adalah… 🤝",a:"Menghargai dan belajar dari perbedaannya",w:["Memaksanya jadi sama seperti kita","Menjauhinya","Mengejek karakternya"],e:"Perbedaan membuat pertemanan lebih kaya."},
+{q:"Kegunaan lembar karakter dalam diskusi kelompok adalah… 📝",a:"Membantu mengenali karakter diri dan teman",w:["Menilai siapa yang paling pintar","Menentukan siapa yang salah","Menghukum anggota kelompok"],e:"Lembar karakter membantu kita saling memahami."}
+].map((x,index)=>({
+ idSoal:"Q5_PG_"+(index+1),
+ r:2,q:x.q,o:null,a:x.a,w:x.w,e:x.e
+}));
+
+const ALL=[...MF,...TB];
+const show=id=>["vid","game","end"].forEach(k=>{
+ $(k).classList.toggle("hide",k!==id);
+});
+
+const shuffle=array=>array
+ .map(v=>[Math.random(),v])
+ .sort((a,b)=>a[0]-b[0])
+ .map(x=>x[1]);
+
+let i=0,pts=0,combo=0,best=0,right=0;
+let locked=false;
+let startTime=0;
+let answers=[];
+let saving=false;
+
+/* MULAI KUIS */
+function begin(){
+ i=0;pts=0;combo=0;best=0;right=0;
+ answers=[];
+ locked=false;
+ saving=false;
+ startTime=Date.now();
+ show("game");
+ load();
+ window.scrollTo(0,0);
+}
+
+/* TAMPILKAN SOAL */
+function load(){
+ const d=ALL[i];
+ locked=false;
+
+ $("rd").textContent=d.r===1
+  ?"Ronde 1: Mitos atau Fakta"
+  :"Ronde 2: Pilihan Ganda";
+
+ $("no").textContent=(i+1)+"/"+ALL.length;
+ $("cb").textContent="🔥 "+combo;
+ $("pts").textContent="⭐ "+pts;
+ $("bar").style.width=(i/ALL.length*100)+"%";
+ $("q").textContent=d.q;
+ $("fb").textContent="";
+ $("next").classList.add("hide");
+
+ const o=$("opts");
+ o.innerHTML="";
+
+ const list=d.fixed
+  ?d.o.map((t,k)=>({t,ok:k===d.a}))
+  :shuffle([d.a,...d.w]).map(t=>({t,ok:t===d.a}));
+
+ list.forEach(x=>{
+  const b=document.createElement("button");
+  b.className="opt"+(d.fixed?" mf":"");
+  b.textContent=x.t;
+  b.dataset.ok=x.ok?"1":"";
+  b.onclick=()=>pick(b,x.ok);
+  o.appendChild(b);
+ });
+}
+
+/* PILIH JAWABAN */
+function pick(btn,ok){
+ if(locked)return;
+ locked=true;
+
+ const d=ALL[i];
+ const correctAnswer=d.fixed?d.o[d.a]:d.a;
+ const studentAnswer=btn.textContent;
+
+ document.querySelectorAll(".opt").forEach(b=>{
+  b.disabled=true;
+  if(b.dataset.ok)b.classList.add("ok");
+ });
+
+ let earned=0;
+
+ if(ok){
+  right++;
+  combo++;
+  best=Math.max(best,combo);
+  earned=10+(combo-1)*5;
+  pts+=earned;
+  $("fb").textContent="🎉 Benar! +"+earned+" poin. "+d.e;
+ }else{
+  btn.classList.add("bad");
+  combo=0;
+  $("fb").textContent="😅 Belum tepat. "+d.e;
+ }
+
+ answers.push({
+  nomorSoal:i+1,
+  idSoal:d.idSoal,
+  ronde:d.r===1?"Mitos atau Fakta":"Pilihan Ganda",
+  pertanyaan:d.q,
+  jawabanSiswa:studentAnswer,
+  jawabanBenar:correctAnswer,
+  benar:ok,
+  poinDiperoleh:earned,
+  feedback:d.e
+ });
+
+ $("cb").textContent="🔥 "+combo;
+ $("pts").textContent="⭐ "+pts;
+
+ $("next").textContent=i===ALL.length-1
+  ?"Lihat Hasil 🏆"
+  :"Lanjut ➡️";
+
+ $("next").classList.remove("hide");
+}
+
+/* SIMPAN HASIL KE FIRESTORE */
+async function saveResult(){
+ if(saving)return;
+ saving=true;
+
+ $("saveStatus").textContent="Menyimpan hasil kuis...";
+ $("saveStatus").className="status";
+
+ try{
+  if(!bkindStudent){
+   throw new Error("Data siswa tidak ditemukan. Silakan login kembali.");
+  }
+
+  const duration=Math.max(0,Math.floor((Date.now()-startTime)/1000));
+
+  const resultData={
+   siswaUid:bkindStudent.uid,
+   namaSiswa:bkindStudent.fullName,
+   kelasSiswa:bkindStudent.className,
+
+   namaLayanan:"Kuis Seru: Kenali Karakter Teman!",
+   materi:"Mengenal Karakter Diri dan Teman Sebaya: Introvert, Ekstrovert, Ambivert, dan Temperamen",
+   quizId:"quiz_05_kenali_karakter_teman",
+
+   skor:pts,
+   totalSoal:ALL.length,
+   jawabanBenar:right,
+   jawabanSalah:ALL.length-right,
+
+   comboTerbaik:best,
+   durasiDetik:duration,
+
+   jawabanPerSoal:answers,
+
+   selesaiPada:serverTimestamp(),
+   sumber:"bkind_quiz_05"
+  };
+
+  await addDoc(collection(db,"hasil_quiz_05"),resultData);
+
+  $("saveStatus").textContent="✅ Hasil kuis berhasil disimpan!";
+  $("saveStatus").className="status success";
+
+ }catch(error){
+  console.error("Gagal menyimpan hasil:",error);
+  $("saveStatus").textContent=
+   "⚠️ Hasil belum berhasil disimpan. Silakan hubungi Guru BK.";
+  $("saveStatus").className="status";
+ }finally{
+  saving=false;
+ }
+}
+
+/* HASIL KUIS */
+async function fin(){
+ const r=right/ALL.length;
+ let e,t,m;
+
+ if(r>=.8){
+  e="🏆";
+  t="Master Teman Keren!";
+  m="Keren! Kamu paham banget soal karakter teman sebaya. Terus hargai perbedaan ya!";
+ }else if(r>=.5){
+  e="🌟";
+  t="Remaja Cerdas!";
+  m="Bagus! Tinggal sedikit lagi. Coba ulang untuk skor sempurna.";
+ }else{
+  e="🌱";
+  t="Si Tunas Belajar";
+  m="Tidak apa-apa! Tonton videonya lagi lalu coba main sekali lagi.";
+ }
+
+ $("em").textContent=e;
+ $("tt").textContent=t;
+
+ $("sc").textContent=
+  "Benar "+right+" dari "+ALL.length+
+  " • Skor "+pts+
+  " • Combo terbaik "+best+" 🔥";
+
+ $("ms").textContent=m;
+ $("bar").style.width="100%";
+ show("end");
+
+ await saveResult();
+}
+
+/* NAVIGASI */
+$("go").onclick=begin;
+$("again").onclick=()=>{
+ show("vid");
+ window.scrollTo(0,0);
+};
+
+$("next").onclick=()=>{
+ i++;
+ i<ALL.length?load():fin();
+};
+</script>
+</body>
+</html>

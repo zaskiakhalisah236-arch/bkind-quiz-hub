@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Seru: Jadi Teman Keren 🤝</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<style>
+:root{--bg:#fff7e8;--card:#fff;--ink:#3d2c5a;--pk:#ff6fa5;--tl:#2ec4b6;--yl:#ffd166;--bad:#ff6b6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1f3d;--card:#3d2c5a;--ink:#fff7e8}}
+:root[data-theme="dark"]{--bg:#2a1f3d;--card:#3d2c5a;--ink:#fff7e8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;display:flex;justify-content:center;min-height:100vh}
+.wrap{width:100%;max-width:640px;padding:18px 14px}
+.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.12);text-align:center}
+h1{margin:4px 0 8px;font-size:26px;color:var(--pk)}
+.step{display:inline-block;background:var(--yl);color:#3d2c5a;border-radius:999px;padding:4px 14px;font-weight:bold;font-size:14px}
+.big{font-size:60px;animation:bounce 1.2s infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.top{display:flex;justify-content:space-between;font-weight:bold;gap:8px;flex-wrap:wrap}
+.bar{height:12px;background:rgba(0,0,0,.12);border-radius:8px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--tl);width:0;transition:width .4s}
+.rd{font-weight:bold;color:var(--tl);font-size:15px}
+.q{font-size:20px;font-weight:bold;margin:14px 0}
+.opt{display:block;width:100%;margin:9px 0;padding:14px;border:3px solid var(--yl);background:transparent;color:var(--ink);border-radius:16px;font-size:16px;font-family:inherit;cursor:pointer;text-align:left}
+.opt.mf{text-align:center;font-size:19px;font-weight:bold}
+.opt:hover:not(:disabled){background:var(--yl);color:#3d2c5a}
+.opt.ok{background:var(--tl);border-color:var(--tl);color:#fff;animation:pop .3s}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .4s}
+.btn{background:var(--pk);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:bold;font-family:inherit;cursor:pointer;margin-top:12px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--yl);font-size:15px;padding:10px 20px}
+.fb{min-height:48px;margin-top:8px;font-size:15px}
+.hide{display:none}
+.cta{animation:bounce 1s infinite}
+.login-input{display:block;width:100%;padding:13px 15px;margin:10px 0;border:2px solid var(--yl);border-radius:14px;background:transparent;color:var(--ink);font:inherit;font-size:16px}
+.login-input:focus{outline:2px solid var(--tl)}
+.login-note{font-size:14px;line-height:1.5}
+.status{font-size:14px;min-height:24px;margin-top:10px;line-height:1.5;overflow-wrap:anywhere}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+ <div id="login" class="card">
+  <div class="big">🤝</div>
+  <h1>Selamat Datang!</h1>
+  <p>Masuk terlebih dahulu untuk mengikuti Kuis Seru: Jadi Teman Keren!</p>
+  <form id="loginForm">
+   <input class="login-input" id="email" type="email" placeholder="Email akun BKind" required autocomplete="username">
+   <input class="login-input" id="password" type="password" placeholder="Password" required autocomplete="current-password">
+   <button class="btn" id="loginBtn" type="submit">Masuk & Mulai 🎮</button>
+  </form>
+  <p class="login-note">Gunakan akun siswa BKind yang sudah terdaftar.</p>
+  <div id="loginStatus" class="status" role="status"></div>
+ </div>
+
+ <div id="vid" class="card hide">
+  <div class="big">🤝</div>
+  <h1>Kuis Seru: Jadi Teman Keren!</h1>
+  <p id="welcomeText"></p>
+  <p>2 ronde: Mitos atau Fakta (8 soal) dan Pilihan Ganda (6 soal). Kumpulkan poin dan combo ya! 🔥</p>
+  <button class="btn" id="go">Mulai Kuis 🎮</button>
+ </div>
+
+ <div id="game" class="card hide">
+  <span class="step">Main Kuis 🎮</span>
+  <div class="top">
+   <span id="rd" class="rd"></span>
+   <span id="no"></span>
+   <span id="cb">🔥 0</span>
+   <span id="pts">⭐ 0</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="q" id="q"></div>
+  <div id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <button class="btn hide" id="next">Lanjut ➡️</button>
+ </div>
+
+ <div id="end" class="card hide">
+  <div class="big" id="em"></div>
+  <h1 id="tt"></h1>
+  <p id="sc"></p>
+  <p id="ms"></p>
+  <div id="saveStatus" class="status" role="status"></div>
+  <button class="btn" id="again">Main Lagi 🔁</button>
+ </div>
+
+</div>
+
+<script type="module">
+import { initializeApp, getApps, getApp }
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ addDoc,
+ collection,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBvtTYOC9DMjMqhX_qGuJXGl-C4jfleM-I",
+ authDomain: "bkind-website.firebaseapp.com",
+ projectId: "bkind-website",
+ storageBucket: "bkind-website.firebasestorage.app",
+ messagingSenderId: "809783005187",
+ appId: "1:809783005187:web:7af7435e876170a406fe36"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* =========================
+   DATA KUIS
+========================= */
+
+const MF=[
+["Empati artinya bisa merasakan dan memahami perasaan orang lain.",true,"Fakta. Empati membuat kita peka terhadap kondisi orang di sekitar."],
+["Sikap sosial yang baik hanya perlu ditunjukkan kepada teman dekat.",false,"Mitos. Sikap baik sebaiknya ditunjukkan kepada siapa saja."],
+["Mendengarkan dengan serius adalah salah satu cara menunjukkan empati.",true,"Fakta. Mendengarkan membuat orang merasa dihargai dan dipahami."],
+["Bekerja sama dalam kelompok membuat tugas lebih ringan dan menyenangkan.",true,"Fakta. Kerja sama membagi beban dan menyatukan kelebihan tiap anggota."],
+["Menertawakan kesalahan teman itu hal biasa dan tidak melukai.",false,"Mitos. Ditertawakan bisa membuat teman malu dan sedih."],
+["Toleransi berarti menghargai perbedaan pendapat, budaya, atau kebiasaan orang lain.",true,"Fakta. Dengan toleransi, perbedaan tidak jadi sumber konflik."],
+["Meminta maaf itu tanda kelemahan.",false,"Mitos. Berani meminta maaf adalah tanda kedewasaan dan menghargai orang lain."],
+["Sosiodrama adalah cara belajar dengan bermain peran untuk memahami situasi sosial.",true,"Fakta. Lewat bermain peran, kita belajar memahami perasaan dan sudut pandang orang lain."]
+].map((x,index)=>({
+ id:"mf_"+(index+1),
+ r:1,
+ q:x[0],
+ o:["🙅 Mitos","✅ Fakta"],
+ a:x[1]?1:0,
+ e:x[2],
+ fixed:true
+}));
+
+const TB=[
+{q:"Temanmu tampak sedih sendirian. Sikap yang menunjukkan empati adalah… 💬",a:"Menghampiri dan bertanya dengan lembut",w:["Pura-pura tidak melihat","Menertawakannya","Menyuruhnya berhenti sedih"],e:"Perhatian kecil bisa membuat temanmu merasa tidak sendirian."},
+{q:"Apa arti sikap sosial? 🤝",a:"Cara bersikap dan berinteraksi dengan orang lain",w:["Cara belajar sendirian","Kebiasaan menabung","Hobi olahraga"],e:"Sikap sosial tampak dari cara kita memperlakukan orang lain."},
+{q:"Contoh sikap tolong-menolong adalah… 🧺",a:"Membantu teman yang kesulitan membawa barang",w:["Membiarkan teman bekerja sendirian","Membantu hanya kalau diberi imbalan","Menertawakan teman yang kesusahan"],e:"Tolong-menolong dilakukan dengan tulus tanpa pamrih."},
+{q:"Dalam sosiodrama, kita… 🎭",a:"Memerankan situasi sosial lalu merefleksikannya bersama",w:["Mengerjakan soal ujian","Menghafal teks yang sangat panjang","Bertanding adu kuat"],e:"Setelah bermain peran, kita berdiskusi tentang perasaan dan pelajarannya."},
+{q:"Saat ada perbedaan pendapat dalam kelompok, sebaiknya… 🗣️",a:"Mendengarkan dan mencari jalan tengah bersama",w:["Memaksakan pendapat sendiri","Meninggalkan kelompok","Menyalahkan anggota lain"],e:"Musyawarah membuat keputusan terasa adil bagi semua."},
+{q:"Mengapa sikap sosial yang baik penting? 🌈",a:"Membuat hubungan dengan orang lain harmonis dan saling mendukung",w:["Supaya selalu menang","Supaya tidak perlu belajar","Supaya bebas melakukan apa saja"],e:"Hubungan yang baik membuat kita nyaman dan saling menguatkan."}
+].map((x,index)=>({
+ id:"pg_"+(index+1),
+ r:2,
+ q:x.q,
+ o:null,
+ a:x.a,
+ w:x.w,
+ e:x.e
+}));
+
+const ALL=[...MF,...TB];
+
+/* =========================
+   ELEMEN DAN STATUS
+========================= */
+
+const $=id=>document.getElementById(id);
+
+const show=id=>{
+ ["login","vid","game","end"].forEach(k=>{
+  $(k).classList.toggle("hide",k!==id);
+ });
+};
+
+function shuffle(array){
+ return array
+  .map(v=>[Math.random(),v])
+  .sort((a,b)=>a[0]-b[0])
+  .map(x=>x[1]);
+}
+
+let bkindStudent=null;
+let i=0;
+let pts=0;
+let combo=0;
+let best=0;
+let right=0;
+let locked=false;
+let startTime=null;
+let endTime=null;
+let jawabanPerSoal=[];
+let hasilSudahDisimpan=false;
+
+/* =========================
+   LOGIN DAN VALIDASI SISWA
+========================= */
+
+$("loginForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const loginBtn=$("loginBtn");
+ const status=$("loginStatus");
+
+ loginBtn.disabled=true;
+ loginBtn.textContent="Memeriksa akun...";
+ status.textContent="";
+
+ try{
+  const credential=await signInWithEmailAndPassword(auth,email,password);
+  const user=credential.user;
+
+  const profileSnap=await getDoc(doc(db,"users",user.uid));
+
+  if(!profileSnap.exists()){
+   throw new Error("Profil siswa belum terdaftar. Hubungi Guru BK.");
+  }
+
+  const profile=profileSnap.data();
+
+  if(profile.role!=="siswa"){
+   throw new Error("Akun ini bukan akun siswa.");
+  }
+
+  if(profile.status==="nonaktif"){
+   throw new Error("Akun siswa sedang tidak aktif. Hubungi Guru BK.");
+  }
+
+  if(
+   typeof profile.fullName!=="string" ||
+   !profile.fullName.trim() ||
+   typeof profile.className!=="string" ||
+   !profile.className.trim()
+  ){
+   throw new Error("Data nama atau kelas belum lengkap. Hubungi Guru BK.");
+  }
+
+  bkindStudent={
+   uid:user.uid,
+   email:user.email,
+   fullName:profile.fullName,
+   className:profile.className
+  };
+
+  $("welcomeText").textContent=
+   "Halo, "+bkindStudent.fullName+"! Siap belajar menjadi teman yang keren dan penuh empati?";
+
+  show("vid");
+  window.scrollTo(0,0);
+
+ }catch(error){
+  console.error("Login error:",error);
+
+  let message=error.message;
+
+  if(error.code==="auth/invalid-credential" ||
+     error.code==="auth/wrong-password" ||
+     error.code==="auth/user-not-found"){
+   message="Email atau password tidak sesuai.";
+  }else if(error.code==="auth/invalid-email"){
+   message="Format email tidak valid.";
+  }else if(error.code==="auth/too-many-requests"){
+   message="Terlalu banyak percobaan login. Coba lagi nanti.";
+  }else if(error.code==="auth/network-request-failed"){
+   message="Koneksi internet bermasalah. Silakan coba lagi.";
+  }
+
+  status.textContent="⚠️ "+message;
+
+ }finally{
+  loginBtn.disabled=false;
+  loginBtn.textContent="Masuk & Mulai 🎮";
+ }
+});
+
+/* =========================
+   MEMULAI KUIS
+========================= */
+
+function begin(){
+ if(!bkindStudent){
+  show("login");
+  return;
+ }
+
+ i=0;
+ pts=0;
+ combo=0;
+ best=0;
+ right=0;
+ locked=false;
+ jawabanPerSoal=[];
+ hasilSudahDisimpan=false;
+ startTime=Date.now();
+ endTime=null;
+
+ $("saveStatus").textContent="";
+
+ show("game");
+ load();
+ window.scrollTo(0,0);
+}
+
+/* =========================
+   MENAMPILKAN SOAL
+========================= */
+
+function load(){
+ const d=ALL[i];
+ locked=false;
+
+ $("rd").textContent=
+  d.r===1?"Ronde 1: Mitos atau Fakta":"Ronde 2: Pilihan Ganda";
+
+ $("no").textContent=(i+1)+"/"+ALL.length;
+ $("cb").textContent="🔥 "+combo;
+ $("pts").textContent="⭐ "+pts;
+ $("bar").style.width=(i/ALL.length*100)+"%";
+ $("q").textContent=d.q;
+ $("fb").textContent="";
+ $("next").classList.add("hide");
+
+ const options=$("opts");
+ options.innerHTML="";
+
+ const list=d.fixed
+  ?d.o.map((text,index)=>({
+    text,
+    ok:index===d.a
+   }))
+  :shuffle([d.a,...d.w]).map(text=>({
+    text,
+    ok:text===d.a
+   }));
+
+ list.forEach(option=>{
+  const button=document.createElement("button");
+
+  button.className="opt"+(d.fixed?" mf":"");
+  button.textContent=option.text;
+  button.dataset.ok=option.ok?"1":"";
+
+  button.addEventListener("click",()=>{
+   pick(button,option.ok);
+  });
+
+  options.appendChild(button);
+ });
+}
+
+/* =========================
+   MEMPROSES JAWABAN
+========================= */
+
+function pick(button,ok){
+ if(locked)return;
+
+ locked=true;
+
+ const d=ALL[i];
+ const selectedAnswer=button.textContent;
+ const correctAnswer=d.fixed?d.o[d.a]:d.a;
+
+ document.querySelectorAll(".opt").forEach(b=>{
+  b.disabled=true;
+  if(b.dataset.ok)b.classList.add("ok");
+ });
+
+ if(ok){
+  right++;
+  combo++;
+  best=Math.max(best,combo);
+
+  const gained=10+(combo-1)*5;
+  pts+=gained;
+
+  $("fb").textContent=
+   "🎉 Benar! +"+gained+" poin. "+d.e;
+
+ }else{
+  button.classList.add("bad");
+  combo=0;
+
+  $("fb").textContent=
+   "😅 Belum tepat. "+d.e;
+ }
+
+ jawabanPerSoal.push({
+  nomorSoal:i+1,
+  idSoal:d.id,
+  ronde:d.r===1?"Mitos atau Fakta":"Pilihan Ganda",
+  pertanyaan:d.q,
+  jawabanSiswa:selectedAnswer,
+  jawabanBenar:correctAnswer,
+  benar:ok,
+  feedback:d.e
+ });
+
+ $("cb").textContent="🔥 "+combo;
+ $("pts").textContent="⭐ "+pts;
+
+ $("next").textContent=
+  i===ALL.length-1?"Lihat Hasil 🏆":"Lanjut ➡️";
+
+ $("next").classList.remove("hide");
+}
+
+/* =========================
+   MENYIMPAN HASIL FIRESTORE
+========================= */
+
+async function saveBkindResult(){
+ if(hasilSudahDisimpan)return;
+
+ if(!bkindStudent){
+  $("saveStatus").textContent=
+   "⚠️ Data siswa tidak ditemukan. Silakan login kembali.";
+  return;
+ }
+
+ hasilSudahDisimpan=true;
+
+ const durasiDetik=Math.max(
+  0,
+  Math.floor((endTime-startTime)/1000)
+ );
+
+ const hasil={
+  siswaUid:bkindStudent.uid,
+  namaSiswa:bkindStudent.fullName,
+  kelasSiswa:bkindStudent.className,
+
+  namaLayanan:"Kuis Seru: Jadi Teman Keren!",
+  materi:"Sikap Sosial, Empati, Kerja Sama, Toleransi, dan Sosiodrama",
+  quizId:"quiz_04_jadi_teman_keren",
+
+  skor:pts,
+  totalSoal:ALL.length,
+  jawabanBenar:right,
+  jawabanSalah:ALL.length-right,
+
+  comboTerbaik:best,
+  durasiDetik:durasiDetik,
+
+  jawabanPerSoal:jawabanPerSoal,
+
+  selesaiPada:serverTimestamp(),
+  sumber:"bkind_quiz_04"
+ };
+
+ $("saveStatus").textContent=
+  "⏳ Sedang menyimpan hasil kuis...";
+
+ try{
+  await addDoc(collection(db,"hasil_quiz_04"),hasil);
+
+  $("saveStatus").textContent=
+   "✅ Hasil kuis berhasil disimpan! Terima kasih sudah belajar bersama BKind. 💚";
+
+ }catch(error){
+  console.error("Gagal menyimpan hasil Quiz 4:",error);
+
+  hasilSudahDisimpan=false;
+
+  $("saveStatus").textContent=
+   "⚠️ Hasil kuis belum berhasil disimpan. Periksa koneksi internet atau hubungi Guru BK.";
+ }
+}
+
+/* =========================
+   HASIL AKHIR
+========================= */
+
+async function fin(){
+ endTime=Date.now();
+
+ const ratio=right/ALL.length;
+ let emoji,title,message;
+
+ if(ratio>=.8){
+  emoji="🏆";
+  title="Master Teman Keren!";
+  message="Keren! Kamu paham banget soal sikap sosial dan empati. Terus jadi teman yang peduli ya!";
+ }else if(ratio>=.5){
+  emoji="🌟";
+  title="Remaja Cerdas!";
+  message="Bagus! Tinggal sedikit lagi. Coba ulang untuk skor sempurna.";
+ }else{
+  emoji="🌱";
+  title="Si Tunas Belajar";
+  message="Tidak apa-apa! Pelajari materinya lagi lalu coba main sekali lagi.";
+ }
+
+ $("em").textContent=emoji;
+ $("tt").textContent=title;
+
+ $("sc").textContent=
+  "Benar "+right+" dari "+ALL.length+
+  " • Skor "+pts+
+  " • Combo terbaik "+best+" 🔥";
+
+ $("ms").textContent=message;
+ $("bar").style.width="100%";
+
+ show("end");
+
+ await saveBkindResult();
+}
+
+/* =========================
+   TOMBOL KUIS
+========================= */
+
+$("go").addEventListener("click",begin);
+
+$("again").addEventListener("click",begin);
+
+$("next").addEventListener("click",()=>{
+ if(!locked)return;
+
+ i++;
+
+ if(i<ALL.length){
+  load();
+ }else{
+  fin();
+ }
+});
+</script>
+</body>
+</html>

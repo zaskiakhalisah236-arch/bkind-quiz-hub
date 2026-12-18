@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Seru: Sehat Itu Keren 🍎</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<style>
+:root{--bg:#fff7e8;--card:#fff;--ink:#3d2c5a;--pk:#ff6fa5;--tl:#2ec4b6;--yl:#ffd166;--bad:#ff6b6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1f3d;--card:#3d2c5a;--ink:#fff7e8}}
+:root[data-theme="dark"]{--bg:#2a1f3d;--card:#3d2c5a;--ink:#fff7e8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;display:flex;justify-content:center;min-height:100vh}
+.wrap{width:100%;max-width:640px;padding:18px 14px}
+.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.12);text-align:center}
+h1{margin:4px 0 8px;font-size:26px;color:var(--pk)}
+.step{display:inline-block;background:var(--yl);color:#3d2c5a;border-radius:999px;padding:4px 14px;font-weight:bold;font-size:14px}
+.big{font-size:60px;animation:bounce 1.2s infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.top{display:flex;justify-content:space-between;font-weight:bold;gap:8px;flex-wrap:wrap}
+.bar{height:12px;background:rgba(0,0,0,.12);border-radius:8px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--tl);width:0;transition:width .4s}
+.rd{font-weight:bold;color:var(--tl);font-size:15px}
+.q{font-size:20px;font-weight:bold;margin:14px 0}
+.opt{display:block;width:100%;margin:9px 0;padding:14px;border:3px solid var(--yl);background:transparent;color:var(--ink);border-radius:16px;font-size:16px;font-family:inherit;cursor:pointer;text-align:left}
+.opt.mf{text-align:center;font-size:19px;font-weight:bold}
+.opt:hover:not(:disabled){background:var(--yl);color:#3d2c5a}
+.opt.ok{background:var(--tl);border-color:var(--tl);color:#fff;animation:pop .3s}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .4s}
+.btn{background:var(--pk);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:bold;font-family:inherit;cursor:pointer;margin-top:12px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--yl);font-size:15px;padding:10px 20px}
+.fb{min-height:48px;margin-top:8px;font-size:15px}
+.hide{display:none}
+.cta{animation:bounce 1s infinite}
+.login-input{display:block;width:100%;padding:13px 15px;margin:10px 0;border:2px solid var(--yl);border-radius:14px;background:transparent;color:var(--ink);font:inherit;font-size:16px}
+.login-input:focus{outline:2px solid var(--tl)}
+.login-note{font-size:14px;line-height:1.5}
+.status{font-size:14px;min-height:24px;margin-top:10px;line-height:1.5;overflow-wrap:anywhere}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+ <div id="login" class="card">
+  <div class="big">🍎</div>
+  <h1>Selamat Datang!</h1>
+  <p>Masuk terlebih dahulu untuk mengikuti Kuis Seru: Sehat Itu Keren!</p>
+  <form id="loginForm">
+   <input class="login-input" id="email" type="email" placeholder="Email akun BKind" required autocomplete="username">
+   <input class="login-input" id="password" type="password" placeholder="Password" required autocomplete="current-password">
+   <button class="btn" id="loginBtn" type="submit">Masuk & Mulai 🎮</button>
+  </form>
+  <p class="login-note">Gunakan akun siswa BKind yang sudah terdaftar.</p>
+  <div id="loginStatus" class="status" role="status"></div>
+ </div>
+
+ <div id="vid" class="card hide">
+  <div class="big">🍎</div>
+  <h1>Kuis Seru: Sehat Itu Keren!</h1>
+  <p id="welcomeText"></p>
+  <p>2 ronde: Mitos atau Fakta (8 soal) dan Pilihan Ganda (6 soal). Kumpulkan poin dan combo ya! 🔥</p>
+  <button class="btn" id="go">Mulai Kuis 🎮</button>
+ </div>
+
+ <div id="game" class="card hide">
+  <span class="step">Main Kuis 🎮</span>
+  <div class="top">
+   <span id="rd" class="rd"></span>
+   <span id="no"></span>
+   <span id="cb">🔥 0</span>
+   <span id="pts">⭐ 0</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="q" id="q"></div>
+  <div id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <button class="btn hide" id="next">Lanjut ➡️</button>
+ </div>
+
+ <div id="end" class="card hide">
+  <div class="big" id="em"></div>
+  <h1 id="tt"></h1>
+  <p id="sc"></p>
+  <p id="ms"></p>
+  <div id="saveStatus" class="status" role="status"></div>
+  <button class="btn" id="again">Main Lagi 🔁</button>
+ </div>
+
+</div>
+
+<script type="module">
+import { initializeApp, getApps, getApp }
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ addDoc,
+ collection,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBvtTYOC9DMjMqhX_qGuJXGl-C4jfleM-I",
+ authDomain: "bkind-website.firebaseapp.com",
+ projectId: "bkind-website",
+ storageBucket: "bkind-website.firebasestorage.app",
+ messagingSenderId: "809783005187",
+ appId: "1:809783005187:web:7af7435e876170a406fe36"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* =========================
+   DATA KUIS
+========================= */
+
+const MF=[
+["Remaja sebaiknya tidur sekitar 8–10 jam setiap malam.",true,"Fakta. Tidur cukup membantu pertumbuhan, daya ingat, dan suasana hati."],
+["Melewatkan sarapan tidak masalah untuk remaja yang sedang tumbuh.",false,"Mitos. Remaja butuh energi dan zat gizi, jadi sarapan penting untuk konsentrasi belajar."],
+["Minum air putih yang cukup membantu tubuh bekerja dengan baik.",true,"Fakta. Air membantu menjaga tubuh tetap segar dan berfungsi optimal."],
+["Olahraga hanya perlu dilakukan kalau ingin ikut lomba.",false,"Mitos. Bergerak rutin menjaga kesehatan semua orang, bukan hanya atlet."],
+["Remaja disarankan aktif bergerak minimal 60 menit setiap hari.",true,"Fakta. Aktivitas fisik harian membantu tubuh dan pikiran tetap sehat."],
+["Makanan berminyak dan manis boleh dimakan sebanyak-banyaknya.",false,"Mitos. Gula, garam, dan gorengan sebaiknya dibatasi."],
+["Sayur dan buah penting untuk memenuhi kebutuhan vitamin dan serat.",true,"Fakta. Sayur dan buah bagian penting dari gizi seimbang."],
+["Pemanasan sebelum olahraga tidak ada gunanya.",false,"Mitos. Pemanasan menyiapkan otot dan membantu mengurangi risiko cedera."]
+].map((x,index)=>({
+ id:"mf_"+(index+1),
+ r:1,
+ q:x[0],
+ o:["🙅 Mitos","✅ Fakta"],
+ a:x[1]?1:0,
+ e:x[2],
+ fixed:true
+}));
+
+const TB=[
+{q:"Dalam konsep Isi Piringku, sepertiga piring diisi makanan pokok dan sepertiga lainnya diisi… 🍽️",a:"Sayuran",w:["Gorengan","Minuman manis","Camilan"],e:"Sayuran dan buah memberi vitamin, mineral, dan serat."},
+{q:"Berapa lama tidur ideal untuk remaja? 😴",a:"8–10 jam",w:["4–5 jam","5–6 jam","12–14 jam"],e:"Tidur cukup membantu tubuh dan otak beristirahat."},
+{q:"Sebelum berolahraga sebaiknya… 🏃",a:"Melakukan pemanasan",w:["Langsung lari kencang","Makan banyak sekali","Tidur dulu"],e:"Pemanasan membantu mencegah cedera."},
+{q:"Manakah kebiasaan yang menjaga kesehatan? 💪",a:"Makan bergizi seimbang dan cukup bergerak",w:["Begadang tiap malam","Mengganti makan dengan camilan manis","Duduk seharian tanpa bergerak"],e:"Gizi seimbang dan aktivitas fisik adalah kunci tubuh sehat."},
+{q:"Cara sehat mengelola stres adalah… 🧘",a:"Bercerita ke orang tepercaya atau menyalurkan lewat hobi",w:["Menyimpan sendiri terus","Marah-marah ke teman","Begadang main gim"],e:"Menyalurkan perasaan dengan sehat membuat pikiran lebih ringan."},
+{q:"Olahraga yang sesuai artinya… 🚴",a:"Sesuai kemampuan dan kondisi tubuh kita",w:["Harus selalu paling berat","Sama persis dengan orang lain","Hanya cabang yang populer"],e:"Pilih olahraga yang kamu suka dan sesuai kemampuan tubuhmu."}
+].map((x,index)=>({
+ id:"pg_"+(index+1),
+ r:2,
+ q:x.q,
+ o:null,
+ a:x.a,
+ w:x.w,
+ e:x.e
+}));
+
+const ALL=[...MF,...TB];
+
+/* =========================
+   ELEMEN DAN STATUS
+========================= */
+
+const $=id=>document.getElementById(id);
+
+const show=id=>{
+ ["login","vid","game","end"].forEach(k=>{
+  $(k).classList.toggle("hide",k!==id);
+ });
+};
+
+let bkindStudent=null;
+let i=0;
+let pts=0;
+let combo=0;
+let best=0;
+let right=0;
+let locked=false;
+let startTime=null;
+let endTime=null;
+let jawabanPerSoal=[];
+let hasilSudahDisimpan=false;
+
+function shuffle(array){
+ return array
+  .map(v=>[Math.random(),v])
+  .sort((a,b)=>a[0]-b[0])
+  .map(x=>x[1]);
+}
+
+/* =========================
+   LOGIN DAN VALIDASI SISWA
+========================= */
+
+$("loginForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const loginBtn=$("loginBtn");
+ const status=$("loginStatus");
+
+ loginBtn.disabled=true;
+ loginBtn.textContent="Memeriksa akun...";
+ status.textContent="";
+
+ try{
+  const credential=await signInWithEmailAndPassword(auth,email,password);
+  const user=credential.user;
+
+  const profileSnap=await getDoc(doc(db,"users",user.uid));
+
+  if(!profileSnap.exists()){
+   throw new Error("Profil siswa belum terdaftar. Hubungi Guru BK.");
+  }
+
+  const profile=profileSnap.data();
+
+  if(profile.role!=="siswa"){
+   throw new Error("Akun ini bukan akun siswa.");
+  }
+
+  if(profile.status==="nonaktif"){
+   throw new Error("Akun siswa sedang tidak aktif. Hubungi Guru BK.");
+  }
+
+  if(
+   typeof profile.fullName!=="string" ||
+   !profile.fullName.trim() ||
+   typeof profile.className!=="string" ||
+   !profile.className.trim()
+  ){
+   throw new Error("Data nama atau kelas belum lengkap. Hubungi Guru BK.");
+  }
+
+  bkindStudent={
+   uid:user.uid,
+   email:user.email,
+   fullName:profile.fullName,
+   className:profile.className
+  };
+
+  $("welcomeText").textContent=
+   "Halo, "+bkindStudent.fullName+"! Siap menguji pengetahuanmu tentang hidup sehat?";
+
+  show("vid");
+  window.scrollTo(0,0);
+
+ }catch(error){
+  console.error("Login error:",error);
+
+  let message=error.message;
+
+  if(error.code==="auth/invalid-credential" ||
+     error.code==="auth/wrong-password" ||
+     error.code==="auth/user-not-found"){
+   message="Email atau password tidak sesuai.";
+  }else if(error.code==="auth/invalid-email"){
+   message="Format email tidak valid.";
+  }else if(error.code==="auth/too-many-requests"){
+   message="Terlalu banyak percobaan login. Coba lagi nanti.";
+  }else if(error.code==="auth/network-request-failed"){
+   message="Koneksi internet bermasalah. Silakan coba lagi.";
+  }
+
+  status.textContent="⚠️ "+message;
+
+ }finally{
+  loginBtn.disabled=false;
+  loginBtn.textContent="Masuk & Mulai 🎮";
+ }
+});
+
+/* =========================
+   MEMULAI KUIS
+========================= */
+
+function begin(){
+ if(!bkindStudent){
+  show("login");
+  return;
+ }
+
+ i=0;
+ pts=0;
+ combo=0;
+ best=0;
+ right=0;
+ locked=false;
+ jawabanPerSoal=[];
+ hasilSudahDisimpan=false;
+ startTime=Date.now();
+ endTime=null;
+
+ $("saveStatus").textContent="";
+ show("game");
+ load();
+ window.scrollTo(0,0);
+}
+
+/* =========================
+   MENAMPILKAN SOAL
+========================= */
+
+function load(){
+ const d=ALL[i];
+ locked=false;
+
+ $("rd").textContent=
+  d.r===1?"Ronde 1: Mitos atau Fakta":"Ronde 2: Pilihan Ganda";
+
+ $("no").textContent=(i+1)+"/"+ALL.length;
+ $("cb").textContent="🔥 "+combo;
+ $("pts").textContent="⭐ "+pts;
+ $("bar").style.width=(i/ALL.length*100)+"%";
+ $("q").textContent=d.q;
+ $("fb").textContent="";
+ $("next").classList.add("hide");
+
+ const options=$("opts");
+ options.innerHTML="";
+
+ const list=d.fixed
+  ?d.o.map((text,index)=>({
+    text,
+    ok:index===d.a
+   }))
+  :shuffle([d.a,...d.w]).map(text=>({
+    text,
+    ok:text===d.a
+   }));
+
+ list.forEach(option=>{
+  const button=document.createElement("button");
+
+  button.className="opt"+(d.fixed?" mf":"");
+  button.textContent=option.text;
+  button.dataset.ok=option.ok?"1":"";
+
+  button.addEventListener("click",()=>{
+   pick(button,option.ok);
+  });
+
+  options.appendChild(button);
+ });
+}
+
+/* =========================
+   MEMPROSES JAWABAN
+========================= */
+
+function pick(button,ok){
+ if(locked)return;
+
+ locked=true;
+
+ const d=ALL[i];
+ const selectedAnswer=button.textContent;
+ const correctAnswer=d.fixed?d.o[d.a]:d.a;
+
+ document.querySelectorAll(".opt").forEach(b=>{
+  b.disabled=true;
+  if(b.dataset.ok)b.classList.add("ok");
+ });
+
+ if(ok){
+  right++;
+  combo++;
+  best=Math.max(best,combo);
+
+  const gained=10+(combo-1)*5;
+  pts+=gained;
+
+  $("fb").textContent=
+   "🎉 Benar! +"+gained+" poin. "+d.e;
+
+ }else{
+  button.classList.add("bad");
+  combo=0;
+
+  $("fb").textContent=
+   "😅 Belum tepat. "+d.e;
+ }
+
+ jawabanPerSoal.push({
+  nomorSoal:i+1,
+  idSoal:d.id,
+  ronde:d.r===1?"Mitos atau Fakta":"Pilihan Ganda",
+  pertanyaan:d.q,
+  jawabanSiswa:selectedAnswer,
+  jawabanBenar:correctAnswer,
+  benar:ok,
+  feedback:d.e
+ });
+
+ $("cb").textContent="🔥 "+combo;
+ $("pts").textContent="⭐ "+pts;
+
+ $("next").textContent=
+  i===ALL.length-1?"Lihat Hasil 🏆":"Lanjut ➡️";
+
+ $("next").classList.remove("hide");
+}
+
+/* =========================
+   MENYIMPAN HASIL FIRESTORE
+========================= */
+
+async function saveBkindResult(){
+ if(hasilSudahDisimpan)return;
+
+ if(!bkindStudent){
+  $("saveStatus").textContent=
+   "⚠️ Data siswa tidak ditemukan. Silakan login kembali.";
+  return;
+ }
+
+ hasilSudahDisimpan=true;
+
+ const durasiDetik=Math.max(
+  0,
+  Math.floor((endTime-startTime)/1000)
+ );
+
+ const hasil={
+  siswaUid:bkindStudent.uid,
+  namaSiswa:bkindStudent.fullName,
+  kelasSiswa:bkindStudent.className,
+
+  namaLayanan:"Kuis Seru: Sehat Itu Keren!",
+  materi:"Pola Hidup Sehat, Nutrisi, Tidur, dan Aktivitas Fisik",
+  quizId:"quiz_03_sehat_itu_keren",
+
+  skor:pts,
+  totalSoal:ALL.length,
+  jawabanBenar:right,
+  jawabanSalah:ALL.length-right,
+
+  comboTerbaik:best,
+  durasiDetik:durasiDetik,
+
+  jawabanPerSoal:jawabanPerSoal,
+
+  selesaiPada:serverTimestamp(),
+  sumber:"bkind_quiz_03"
+ };
+
+ $("saveStatus").textContent=
+  "⏳ Sedang menyimpan hasil kuis...";
+
+ try{
+  await addDoc(collection(db,"hasil_quiz_03"),hasil);
+
+  $("saveStatus").textContent=
+   "✅ Hasil kuis berhasil disimpan! Terima kasih sudah belajar bersama BKind. 💚";
+
+ }catch(error){
+  console.error("Gagal menyimpan hasil Quiz 3:",error);
+
+  hasilSudahDisimpan=false;
+
+  $("saveStatus").textContent=
+   "⚠️ Hasil kuis belum berhasil disimpan. Periksa koneksi internet atau hubungi Guru BK.";
+ }
+}
+
+/* =========================
+   HASIL AKHIR
+========================= */
+
+async function fin(){
+ endTime=Date.now();
+
+ const ratio=right/ALL.length;
+ let emoji,title,message;
+
+ if(ratio>=.8){
+  emoji="🏆";
+  title="Master Tubuh Sehat!";
+  message="Keren! Kamu paham banget soal hidup sehat. Ajak temanmu ikut ya!";
+ }else if(ratio>=.5){
+  emoji="🌟";
+  title="Remaja Cerdas!";
+  message="Bagus! Tinggal sedikit lagi. Coba ulang untuk skor sempurna.";
+ }else{
+  emoji="🌱";
+  title="Si Tunas Belajar";
+  message="Tidak apa-apa! Tonton videonya lagi lalu coba main sekali lagi.";
+ }
+
+ $("em").textContent=emoji;
+ $("tt").textContent=title;
+
+ $("sc").textContent=
+  "Benar "+right+" dari "+ALL.length+
+  " • Skor "+pts+
+  " • Combo terbaik "+best+" 🔥";
+
+ $("ms").textContent=message;
+ $("bar").style.width="100%";
+
+ show("end");
+
+ await saveBkindResult();
+}
+
+/* =========================
+   TOMBOL KUIS
+========================= */
+
+$("go").addEventListener("click",begin);
+
+$("again").addEventListener("click",begin);
+
+$("next").addEventListener("click",()=>{
+ if(!locked)return;
+
+ i++;
+
+ if(i<ALL.length){
+  load();
+ }else{
+  fin();
+ }
+});
+</script>
+</body>
+</html>

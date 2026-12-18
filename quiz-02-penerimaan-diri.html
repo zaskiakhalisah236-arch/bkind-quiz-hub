@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Seru: Aku Unik, Aku Keren</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<style>
+:root{
+  --bg:#fff7e8;
+  --card:#fff;
+  --ink:#3d2c5a;
+  --pk:#ff6fa5;
+  --tl:#2ec4b6;
+  --yl:#ffd166;
+  --bad:#ff6b6b;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#2a1f3d;
+    --card:#3d2c5a;
+    --ink:#fff7e8
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#2a1f3d;
+  --card:#3d2c5a;
+  --ink:#fff7e8
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Trebuchet MS",Verdana,sans-serif;
+  display:flex;
+  justify-content:center;
+  min-height:100vh
+}
+.wrap{width:100%;max-width:640px;padding:18px 14px}
+.card{
+  background:var(--card);
+  border-radius:24px;
+  padding:20px;
+  box-shadow:0 6px 0 rgba(0,0,0,.12);
+  text-align:center
+}
+h1{margin:4px 0 8px;font-size:26px;color:var(--pk)}
+.step{
+  display:inline-block;
+  background:var(--yl);
+  color:#3d2c5a;
+  border-radius:999px;
+  padding:4px 14px;
+  font-weight:bold;
+  font-size:14px
+}
+.big{font-size:60px;animation:bounce 1.2s infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.top{display:flex;justify-content:space-between;font-weight:bold;gap:8px;flex-wrap:wrap}
+.bar{height:12px;background:rgba(0,0,0,.12);border-radius:8px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--tl);width:0;transition:width .4s}
+.rd{font-weight:bold;color:var(--tl);font-size:15px}
+.q{font-size:20px;font-weight:bold;margin:14px 0}
+.opt{
+  display:block;
+  width:100%;
+  margin:9px 0;
+  padding:14px;
+  border:3px solid var(--yl);
+  background:transparent;
+  color:var(--ink);
+  border-radius:16px;
+  font-size:16px;
+  font-family:inherit;
+  cursor:pointer;
+  text-align:left
+}
+.opt.mf{text-align:center;font-size:19px;font-weight:bold}
+.opt:hover:not(:disabled){background:var(--yl);color:#3d2c5a}
+.opt.ok{background:var(--tl);border-color:var(--tl);color:#fff;animation:pop .3s}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .4s}
+.btn{
+  background:var(--pk);
+  color:#fff;
+  border:0;
+  border-radius:999px;
+  padding:14px 30px;
+  font-size:18px;
+  font-weight:bold;
+  font-family:inherit;
+  cursor:pointer;
+  margin-top:12px;
+  box-shadow:0 4px 0 rgba(0,0,0,.2)
+}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.ghost{
+  background:transparent;
+  color:var(--ink);
+  box-shadow:none;
+  border:2px solid var(--yl);
+  font-size:15px;
+  padding:10px 20px
+}
+.fb{min-height:48px;margin-top:8px;font-size:15px}
+.hide{display:none}
+.cta{animation:bounce 1s infinite}
+.field{
+  width:100%;
+  padding:14px;
+  margin:7px 0;
+  border:2px solid var(--yl);
+  border-radius:14px;
+  background:transparent;
+  color:var(--ink);
+  font-size:16px;
+  font-family:inherit;
+  outline:none
+}
+.field:focus{border-color:var(--pk)}
+.login-info{font-size:14px;line-height:1.5;opacity:.85}
+.message{
+  margin-top:12px;
+  font-size:14px;
+  line-height:1.5;
+  min-height:20px
+}
+.student-info{
+  background:rgba(46,196,182,.12);
+  border-radius:12px;
+  padding:10px;
+  margin:12px 0;
+  font-size:14px
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- LOGIN SISWA -->
+  <div id="login" class="card">
+    <div class="big">🌈</div>
+    <h1>Selamat Datang di BKind!</h1>
+    <p>Kuis Seru: Aku Unik, Aku Keren!</p>
+    <p class="login-info">
+      Silakan masuk menggunakan akun siswa BKind yang sudah terdaftar.
+    </p>
+
+    <form id="loginForm">
+      <input
+        class="field"
+        type="email"
+        id="email"
+        placeholder="Email siswa"
+        autocomplete="username"
+        required
+      >
+
+      <input
+        class="field"
+        type="password"
+        id="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button class="btn" id="loginBtn" type="submit">
+        Masuk dan Mulai
+      </button>
+    </form>
+
+    <div id="loginMessage" class="message"></div>
+  </div>
+
+  <!-- HALAMAN AWAL KUIS -->
+  <div id="vid" class="card hide">
+    <div class="big">🌈</div>
+    <h1>Kuis Seru: Aku Unik, Aku Keren!</h1>
+
+    <div id="studentInfo" class="student-info"></div>
+
+    <p>
+      2 ronde: Mitos atau Fakta (8 soal) dan Pilihan Ganda (6 soal).
+      Kumpulkan poin dan combo ya! 🔥
+    </p>
+
+    <button class="btn" id="go">Mulai Kuis 🎮</button>
+  </div>
+
+  <!-- HALAMAN PERMAINAN -->
+  <div id="game" class="card hide">
+    <span class="step">Main Kuis 🎮</span>
+
+    <div class="top">
+      <span id="rd" class="rd"></span>
+      <span id="no"></span>
+      <span id="cb">🔥 0</span>
+      <span id="pts">⭐ 0</span>
+    </div>
+
+    <div class="bar"><i id="bar"></i></div>
+
+    <div class="q" id="q"></div>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+
+    <button class="btn hide" id="next">Lanjut ➡️</button>
+  </div>
+
+  <!-- HALAMAN HASIL -->
+  <div id="end" class="card hide">
+    <div class="big" id="em"></div>
+    <h1 id="tt"></h1>
+    <p id="sc"></p>
+    <p id="ms"></p>
+
+    <div id="saveMessage" class="message"></div>
+
+    <button class="btn" id="again">Main Lagi 🔁</button>
+    <br>
+    <button class="btn ghost" id="logout">Keluar Akun</button>
+  </div>
+
+</div>
+
+<script type="module">
+
+/* =========================================
+   1. FIREBASE CONFIGURATION
+========================================= */
+
+import {
+  initializeApp,
+  getApps,
+  getApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBvtTYOC9DMjMqhX_qGuJXGl-C4jfleM-I",
+  authDomain: "bkind-website.firebaseapp.com",
+  projectId: "bkind-website",
+  storageBucket: "bkind-website.firebasestorage.app",
+  messagingSenderId: "809783005187",
+  appId: "1:809783005187:web:7af7435e876170a406fe36"
+};
+
+const app = getApps().length
+  ? getApp()
+  : initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+/* =========================================
+   2. DATA SISWA
+========================================= */
+
+let bkindStudent = null;
+
+let startTime = null;
+let endTime = null;
+
+let jawabanPerSoal = [];
+let hasilSudahDisimpan = false;
+
+
+/* =========================================
+   3. DATA KUIS - RONDE 1
+   MITOS ATAU FAKTA
+========================================= */
+
+const MF = [
+  [
+    "Warna kulit seseorang ditentukan oleh melanin dan gen dari keluarga.",
+    true,
+    "Fakta. Melanin dan faktor keturunan membuat warna kulit tiap orang berbeda."
+  ],
+  [
+    "Kulit yang lebih terang berarti lebih cantik atau lebih baik.",
+    false,
+    "Mitos. Warna kulit tidak menentukan nilai seseorang. Semua warna kulit itu berharga."
+  ],
+  [
+    "Semua orang harus punya bentuk tubuh yang sama supaya dianggap sehat.",
+    false,
+    "Mitos. Bentuk tubuh tiap orang berbeda. Yang penting adalah menjaga kesehatan."
+  ],
+  [
+    "Membandingkan diri terus-menerus dengan orang lain bisa menurunkan rasa percaya diri.",
+    true,
+    "Fakta. Tiap orang punya jalan dan kelebihan sendiri, jadi tidak adil dibandingkan terus."
+  ],
+  [
+    "Mengejek fisik teman itu cuma bercanda, jadi tidak apa-apa.",
+    false,
+    "Mitos. Ejekan soal fisik bisa melukai perasaan dan merusak rasa percaya diri."
+  ],
+  [
+    "Menerima diri berarti tidak boleh berusaha jadi lebih baik.",
+    false,
+    "Mitos. Menerima diri artinya menghargai kondisi sekarang, dan tetap boleh berkembang, misalnya hidup lebih sehat."
+  ],
+  [
+    "Setiap orang punya kelebihan yang berbeda-beda.",
+    true,
+    "Fakta. Kenali kelebihanmu dan hargai kelebihan orang lain."
+  ],
+  [
+    "Foto di media sosial selalu menunjukkan kondisi asli seseorang.",
+    false,
+    "Mitos. Banyak foto sudah diedit atau diberi filter, jadi jangan dijadikan patokan."
+  ]
+].map((x, index) => ({
+  id: "q" + (index + 1),
+  r: 1,
+  q: x[0],
+  o: ["🙅 Mitos", "✅ Fakta"],
+  a: x[1] ? 1 : 0,
+  e: x[2],
+  fixed: true
+}));
+
+
+/* =========================================
+   4. DATA KUIS - RONDE 2
+   PILIHAN GANDA
+========================================= */
+
+const TB = [
+  {
+    q: "Zat yang memengaruhi warna kulit manusia adalah… 🎨",
+    a: "Melanin",
+    w: ["Insulin", "Kalsium", "Klorofil"],
+    e: "Melanin adalah pigmen yang memberi warna pada kulit."
+  },
+  {
+    q: "Kalau temanmu bertubuh berbeda dari kamu, sikap terbaik adalah… 🤝",
+    a: "Menghargainya apa adanya",
+    w: ["Mengejeknya sedikit", "Menjauhinya", "Membandingkannya dengan dirimu"],
+    e: "Setiap orang berhak dihargai, apa pun bentuk tubuhnya."
+  },
+  {
+    q: "Apa arti penerimaan diri? 💖",
+    a: "Menghargai dan menerima kondisi diri apa adanya",
+    w: ["Merasa diri paling hebat", "Tidak peduli pada orang lain", "Menyerah tanpa usaha"],
+    e: "Menerima diri membuat kita lebih percaya diri dan bahagia."
+  },
+  {
+    q: "Saat minder dengan penampilanmu, sebaiknya… 🌈",
+    a: "Fokus pada kelebihan dan bicara baik ke diri sendiri",
+    w: ["Mengurung diri", "Mengejek orang lain balik", "Berusaha jadi orang lain"],
+    e: "Menyadari kelebihan diri membantu rasa percaya diri tumbuh."
+  },
+  {
+    q: "Body shaming artinya… 🚫",
+    a: "Mengejek atau mengomentari buruk fisik seseorang",
+    w: ["Memuji penampilan teman", "Menjaga kebersihan badan", "Berolahraga bersama"],
+    e: "Body shaming bisa melukai orang lain, jadi sebaiknya dihindari."
+  },
+  {
+    q: "Mengapa tiap orang punya warna kulit dan bentuk tubuh berbeda? 🧬",
+    a: "Karena faktor keturunan dan lingkungan",
+    w: ["Karena salah makan", "Karena nasib buruk", "Karena kurang usaha"],
+    e: "Keberagaman itu alami, dan itu yang membuat manusia unik."
+  }
+].map((x, index) => ({
+  id: "q" + (index + 9),
+  r: 2,
+  q: x.q,
+  o: null,
+  a: x.a,
+  w: x.w,
+  e: x.e
+}));
+
+const ALL = [...MF, ...TB];
+
+
+/* =========================================
+   5. FUNGSI DASAR
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+const show = id => {
+  ["login", "vid", "game", "end"].forEach(k => {
+    $(k).classList.toggle("hide", k !== id);
+  });
+};
+
+const sh = a =>
+  a.map(v => [Math.random(), v])
+   .sort((x, y) => x[0] - y[0])
+   .map(x => x[1]);
+
+let i = 0;
+let pts = 0;
+let combo = 0;
+let best = 0;
+let locked = false;
+let right = 0;
+
+
+/* =========================================
+   6. LOGIN FIREBASE
+========================================= */
+
+$("loginForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  const loginBtn = $("loginBtn");
+  const message = $("loginMessage");
+
+  loginBtn.disabled = true;
+  loginBtn.textContent = "Memeriksa akun...";
+  message.textContent = "";
+
+  try {
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const user = credential.user;
+
+    // Ambil profil siswa dari Firestore
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+
+    if (!userSnap.exists()) {
+      throw new Error("Profil siswa belum ditemukan. Hubungi Guru BK.");
+    }
+
+    const profile = userSnap.data();
+
+    // Validasi role
+    if (profile.role !== "siswa") {
+      throw new Error("Akun ini bukan akun siswa.");
+    }
+
+    // Validasi status akun
+    if (profile.status === "nonaktif") {
+      throw new Error("Akun siswa sedang tidak aktif.");
+    }
+
+    // Validasi nama dan kelas
+    if (!profile.fullName || !profile.className) {
+      throw new Error("Data nama atau kelas belum lengkap. Hubungi Guru BK.");
+    }
+
+    bkindStudent = {
+      uid: user.uid,
+      email: user.email,
+      fullName: profile.fullName,
+      className: profile.className
+    };
+
+    $("studentInfo").textContent =
+      "👋 Halo, " + bkindStudent.fullName +
+      " | Kelas " + bkindStudent.className;
+
+    message.textContent = "";
+    $("email").value = "";
+    $("password").value = "";
+
+    show("vid");
+
+  } catch (error) {
+    console.error("Login error:", error);
+
+    // Jika login berhasil tetapi validasi profil gagal,
+    // keluarkan kembali akun dari Firebase Authentication.
+    if (auth.currentUser) {
+      await signOut(auth);
+    }
+
+    message.textContent = error.message ||
+      "Login gagal. Periksa email dan password kamu.";
+
+  } finally {
+    loginBtn.disabled = false;
+    loginBtn.textContent = "Masuk dan Mulai";
+  }
+});
+
+
+/* =========================================
+   7. MEMULAI KUIS
+========================================= */
+
+function begin() {
+  if (!bkindStudent) {
+    show("login");
+    return;
+  }
+
+  i = 0;
+  pts = 0;
+  combo = 0;
+  best = 0;
+  right = 0;
+
+  locked = false;
+  jawabanPerSoal = [];
+
+  hasilSudahDisimpan = false;
+
+  startTime = Date.now();
+  endTime = null;
+
+  show("game");
+  load();
+
+  window.scrollTo(0, 0);
+}
+
+
+/* =========================================
+   8. MENAMPILKAN SOAL
+========================================= */
+
+function load() {
+  const d = ALL[i];
+
+  locked = false;
+
+  $("rd").textContent = d.r === 1
+    ? "Ronde 1: Mitos atau Fakta"
+    : "Ronde 2: Pilihan Ganda";
+
+  $("no").textContent = (i + 1) + "/" + ALL.length;
+
+  $("cb").textContent = "🔥 " + combo;
+  $("pts").textContent = "⭐ " + pts;
+
+  $("bar").style.width = (i / ALL.length * 100) + "%";
+
+  $("q").textContent = d.q;
+  $("fb").textContent = "";
+
+  $("next").classList.add("hide");
+
+  const o = $("opts");
+  o.innerHTML = "";
+
+  const list = d.fixed
+    ? d.o.map((t, k) => ({
+        t,
+        ok: k === d.a
+      }))
+    : sh([d.a, ...d.w]).map(t => ({
+        t,
+        ok: t === d.a
+      }));
+
+  list.forEach(x => {
+    const b = document.createElement("button");
+
+    b.className = "opt" + (d.fixed ? " mf" : "");
+    b.textContent = x.t;
+    b.dataset.ok = x.ok ? "1" : "";
+
+    b.onclick = () => pick(b, x.ok, x.t);
+
+    o.appendChild(b);
+  });
+}
+
+
+/* =========================================
+   9. MEMPROSES JAWABAN SISWA
+========================================= */
+
+function pick(btn, ok, selectedAnswer) {
+  if (locked) return;
+
+  locked = true;
+
+  const d = ALL[i];
+
+  const correctAnswer = d.fixed
+    ? d.o[d.a]
+    : d.a;
+
+  document.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true;
+
+    if (b.dataset.ok) {
+      b.classList.add("ok");
+    }
+  });
+
+  if (ok) {
+    right++;
+    combo++;
+
+    best = Math.max(best, combo);
+
+    const g = 10 + (combo - 1) * 5;
+    pts += g;
+
+    $("fb").textContent =
+      "🎉 Benar! +" + g + " poin. " + d.e;
+
+  } else {
+    btn.classList.add("bad");
+    combo = 0;
+
+    $("fb").textContent =
+      "😅 Belum tepat. " + d.e;
+  }
+
+  // Simpan jawaban tiap soal untuk analisis Guru BK.
+  jawabanPerSoal.push({
+    nomorSoal: i + 1,
+    idSoal: d.id,
+    ronde: d.r,
+    pertanyaan: d.q,
+    jawabanSiswa: selectedAnswer,
+    jawabanBenar: correctAnswer,
+    benar: ok,
+    feedback: d.e
+  });
+
+  $("cb").textContent = "🔥 " + combo;
+  $("pts").textContent = "⭐ " + pts;
+
+  $("next").textContent = i === ALL.length - 1
+    ? "Lihat Hasil 🏆"
+    : "Lanjut ➡️";
+
+  $("next").classList.remove("hide");
+}
+
+
+/* =========================================
+   10. MENYIMPAN HASIL KE FIRESTORE
+========================================= */
+
+async function saveBkindResult() {
+  if (hasilSudahDisimpan) return;
+
+  if (!bkindStudent) {
+    throw new Error("Data siswa tidak ditemukan. Silakan login kembali.");
+  }
+
+  if (jawabanPerSoal.length !== ALL.length) {
+    throw new Error("Data jawaban belum lengkap. Hasil belum dapat disimpan.");
+  }
+
+  const duration = Math.max(
+    0,
+    Math.floor((endTime - startTime) / 1000)
+  );
+
+  const resultData = {
+    siswaUid: bkindStudent.uid,
+    namaSiswa: bkindStudent.fullName,
+    kelasSiswa: bkindStudent.className,
+
+    namaLayanan: "Kuis Seru: Aku Unik, Aku Keren!",
+    materi: "Penerimaan Diri dan Keberagaman Fisik",
+
+    quizId: "quiz_02_aku_unik",
+
+    skor: pts,
+    totalSoal: ALL.length,
+
+    jawabanBenar: right,
+    jawabanSalah: ALL.length - right,
+
+    comboTerbaik: best,
+    durasiDetik: duration,
+
+    // Data jawaban per soal untuk analisis dan grafik.
+    jawabanPerSoal: jawabanPerSoal,
+
+    selesaiPada: serverTimestamp(),
+
+    sumber: "bkind_quiz_02"
+  };
+
+  const ref = await addDoc(
+    collection(db, "hasil_quiz_02"),
+    resultData
+  );
+
+  hasilSudahDisimpan = true;
+
+  console.log("Hasil Quiz 2 berhasil disimpan:", ref.id);
+
+  return ref.id;
+}
+
+
+/* =========================================
+   11. MENAMPILKAN HASIL AKHIR
+========================================= */
+
+async function fin() {
+  endTime = Date.now();
+
+  const r = right / ALL.length;
+
+  let e, t, m;
+
+  if (r >= 0.8) {
+    e = "🏆";
+    t = "Master Tubuh Sehat!";
+    m = "Keren! Kamu paham banget soal penerimaan diri. Ajak temanmu saling menghargai ya!";
+  } else if (r >= 0.5) {
+    e = "🌟";
+    t = "Remaja Cerdas!";
+    m = "Bagus! Tinggal sedikit lagi. Coba ulang untuk skor sempurna.";
+  } else {
+    e = "🌱";
+    t = "Si Tunas Belajar";
+    m = "Tidak apa-apa! Tonton videonya lagi lalu coba main sekali lagi.";
+  }
+
+  $("em").textContent = e;
+  $("tt").textContent = t;
+
+  $("sc").textContent =
+    "Benar " + right + " dari " + ALL.length +
+    " • Skor " + pts +
+    " • Combo terbaik " + best + " 🔥";
+
+  $("ms").textContent = m;
+
+  $("saveMessage").textContent =
+    "⏳ Sedang menyimpan hasil kuis kamu...";
+
+  $("again").disabled = true;
+
+  show("end");
+
+  try {
+    await saveBkindResult();
+
+    $("saveMessage").textContent =
+      "✅ Hasil kuis berhasil disimpan! Terima kasih sudah bermain.";
+
+  } catch (error) {
+    console.error("Gagal menyimpan hasil Quiz 2:", error);
+
+    $("saveMessage").textContent =
+      "⚠️ Hasil kuis belum berhasil disimpan. " +
+      "Silakan hubungi Guru BK dan jangan tutup halaman ini dulu.";
+
+  } finally {
+    $("again").disabled = false;
+  }
+}
+
+
+/* =========================================
+   12. NAVIGASI KUIS
+========================================= */
+
+$("go").onclick = begin;
+
+$("next").onclick = () => {
+  if (!locked) return;
+
+  i++;
+
+  if (i < ALL.length) {
+    load();
+  } else {
+    fin();
+  }
+};
+
+$("again").onclick = begin;
+
+
+/* =========================================
+   13. LOGOUT
+========================================= */
+
+$("logout").onclick = async () => {
+  try {
+    await signOut(auth);
+
+    bkindStudent = null;
+    startTime = null;
+    endTime = null;
+
+    show("login");
+
+  } catch (error) {
+    console.error("Logout error:", error);
+
+    $("saveMessage").textContent =
+      "Gagal keluar dari akun. Silakan coba kembali.";
+  }
+};
+
+</script>
+</body>
+</html>

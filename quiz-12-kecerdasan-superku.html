@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Seru: Kecerdasan Superku 🧠</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff7e8;--card:#fff;--ink:#3d2c5a;--pk:#ff6fa5;--tl:#2ec4b6;--yl:#ffd166;--bad:#ff6b6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1f3d;--card:#3d2c5a;--ink:#fff7e8}}
+:root[data-theme="dark"]{--bg:#2a1f3d;--card:#3d2c5a;--ink:#fff7e8}
+:root[data-theme="light"]{--bg:#fff7e8;--card:#fff;--ink:#3d2c5a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;display:flex;justify-content:center;min-height:100vh}
+.wrap{width:100%;max-width:640px;padding:18px 14px}
+.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.12);text-align:center;margin-bottom:16px}
+h1{margin:4px 0 8px;font-size:26px;color:var(--pk)}
+h2{color:var(--pk)}
+p{line-height:1.55}
+.step{display:inline-block;background:var(--yl);color:#3d2c5a;border-radius:999px;padding:4px 14px;font-weight:bold;font-size:14px}
+.big{font-size:60px;animation:bounce 1.2s infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.top{display:flex;justify-content:space-between;font-weight:bold;gap:8px;flex-wrap:wrap}
+.bar{height:12px;background:rgba(0,0,0,.12);border-radius:8px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--tl);width:0;transition:width .4s}
+.rd{font-weight:bold;color:var(--tl);font-size:15px}
+.q{font-size:20px;font-weight:bold;margin:14px 0}
+.opt{display:block;width:100%;margin:9px 0;padding:14px;border:3px solid var(--yl);background:transparent;color:var(--ink);border-radius:16px;font-size:16px;font-family:inherit;cursor:pointer;text-align:left}
+.opt.mf{text-align:center;font-size:19px;font-weight:bold}
+.opt:hover:not(:disabled){background:var(--yl);color:#3d2c5a}
+.opt.ok{background:var(--tl);border-color:var(--tl);color:#fff;animation:pop .3s}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .4s}
+.btn{background:var(--pk);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:bold;font-family:inherit;cursor:pointer;margin-top:12px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--yl);font-size:15px;padding:10px 20px}
+.field{text-align:left;margin:14px 0}
+.field label{display:block;font-weight:bold;margin-bottom:7px}
+.field input{width:100%;padding:14px;border:2px solid var(--yl);border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:16px}
+.field input:focus{outline:2px solid var(--tl)}
+.fb{min-height:48px;margin-top:8px;font-size:15px;line-height:1.5}
+.hide{display:none!important}
+.cta{animation:bounce 1s infinite}
+.error{color:var(--bad);font-weight:bold;min-height:24px;margin-top:10px}
+.muted{opacity:.75;font-size:14px}
+.result-score{font-size:22px;font-weight:bold;color:var(--tl)}
+.recap{text-align:left;border:2px solid var(--yl);border-radius:16px;padding:14px;margin:12px 0}
+.recap h3{margin:0 0 8px;font-size:16px}
+.recap p{margin:6px 0;font-size:14px}
+.status{font-weight:bold}
+.status.correct{color:var(--tl)}
+.status.incorrect{color:var(--bad)}
+.userbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:12px}
+@media(max-width:420px){.card{padding:16px}.q{font-size:18px}.top{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+ <div id="login" class="card">
+  <div class="big">🧠</div>
+  <h1>Selamat Datang di BKind!</h1>
+  <p>Login terlebih dahulu untuk mengikuti Kuis Kecerdasan Superku.</p>
+  <form id="loginForm">
+   <div class="field">
+    <label for="email">Email Siswa</label>
+    <input id="email" type="email" placeholder="Masukkan email siswa" autocomplete="username" required>
+   </div>
+   <div class="field">
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
+   </div>
+   <button class="btn" id="loginBtn" type="submit">Login 🔐</button>
+  </form>
+  <div id="loginError" class="error"></div>
+  <p class="muted">Gunakan akun siswa yang telah terdaftar di BKind.</p>
+ </div>
+
+ <div id="welcome" class="card hide">
+  <div class="userbar">
+   <span id="studentInfo"></span>
+   <button class="btn ghost" id="logoutWelcome" type="button">Logout</button>
+  </div>
+  <div class="big">🧠</div>
+  <h1>Kuis Seru: Kecerdasan Superku!</h1>
+  <p>Hai, <strong id="studentName"></strong>! Siap mengenali kecerdasan dan potensi super yang kamu miliki?</p>
+  <p>2 ronde: Mitos atau Fakta (8 soal) dan Pilihan Ganda (6 soal). Kumpulkan poin dan combo ya! 🔥</p>
+  <p class="muted">Jawab setiap pertanyaan dengan teliti. Hasil kuis akan tersimpan agar dapat dipelajari kembali.</p>
+  <button class="btn" id="go" type="button">Mulai Kuis 🎮</button>
+ </div>
+
+ <div id="game" class="card hide">
+  <div class="userbar">
+   <span id="gameStudent"></span>
+   <button class="btn ghost" id="logoutGame" type="button">Logout</button>
+  </div>
+  <span class="step">Main Kuis 🎮</span>
+  <div class="top"><span id="rd" class="rd"></span><span id="no"></span><span id="cb">🔥 0</span><span id="pts">⭐ 0</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="q" id="q"></div>
+  <div id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <button class="btn hide" id="next" type="button">Lanjut ➡️</button>
+ </div>
+
+ <div id="end" class="card hide">
+  <div class="userbar">
+   <span id="endStudent"></span>
+   <button class="btn ghost" id="logoutEnd" type="button">Logout</button>
+  </div>
+  <div class="big" id="em"></div>
+  <h1 id="tt"></h1>
+  <p class="result-score" id="sc"></p>
+  <p id="ms"></p>
+  <div id="saveStatus" class="fb">Menyimpan hasil kuis...</div>
+  <div id="recapContainer"></div>
+  <button class="btn" id="again" type="button">Main Lagi 🔁</button>
+ </div>
+
+</div>
+
+<script type="module">
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBvtTYOC9DMjMqhX_qGuJXGl-C4jfleM-I",
+ authDomain: "bkind-website.firebaseapp.com",
+ projectId: "bkind-website",
+ storageBucket: "bkind-website.firebasestorage.app",
+ messagingSenderId: "809783005187",
+ appId: "1:809783005187:web:7af7435e876170a406fe36"
+};
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const MF=[
+["Menurut teori kecerdasan majemuk, ada banyak jenis kecerdasan, bukan hanya satu.",true,"Fakta. Teori ini menyebut ada beberapa jenis kecerdasan, misalnya linguistik, logis-matematis, spasial, musikal, dan lainnya."],
+["Orang yang pandai berhitung pasti lebih pintar daripada orang yang pandai bermusik.",false,"Mitos. Setiap kecerdasan punya nilai yang sama pentingnya. Tidak ada yang otomatis lebih baik."],
+["Setiap orang memiliki semua jenis kecerdasan dengan tingkat kekuatan yang berbeda.",true,"Fakta. Ada yang menonjol dan ada yang masih bisa dikembangkan."],
+["Kecerdasan interpersonal berkaitan dengan kemampuan memahami dan bergaul dengan orang lain.",true,"Fakta. Orang dengan kecerdasan ini biasanya pandai bekerja sama dan berempati."],
+["Hasil pemetaan minat bakat adalah label permanen yang tidak bisa berubah.",false,"Mitos. Hasil pemetaan hanya gambaran saat ini. Potensi bisa terus dilatih dan berkembang."],
+["Kecerdasan yang kurang menonjol tetap bisa dilatih dan dikembangkan.",true,"Fakta. Dengan latihan dan pengalaman, kecerdasan apa pun bisa meningkat."],
+["Kecerdasan naturalis berkaitan dengan kepekaan terhadap alam dan lingkungan.",true,"Fakta. Orang naturalis biasanya peka terhadap tumbuhan, hewan, dan lingkungan sekitar."],
+["Arah karier hanya ditentukan oleh nilai rapor.",false,"Mitos. Minat, bakat, kecerdasan, dan nilai-nilai pribadi juga perlu dipertimbangkan."]
+].map((x,index)=>({
+ idSoal:"quiz12_mf_"+(index+1),
+ r:1,q:x[0],o:["🙅 Mitos","✅ Fakta"],a:x[1]?1:0,e:x[2],fixed:true
+}));
+
+const TB=[
+{q:"Kecerdasan yang berkaitan dengan kepandaian menggunakan kata-kata adalah… 📚",a:"Linguistik",w:["Kinestetik","Spasial","Musikal"],e:"Orang linguistik jago berbicara, menulis, dan memahami bahasa."},
+{q:"Orang dengan kecerdasan spasial cenderung jago… 🏛️",a:"Membayangkan bentuk, ruang, dan gambar",w:["Mengatur nada dan irama","Memahami perasaan orang lain","Mengenali jenis tanaman"],e:"Kecerdasan spasial berkaitan dengan visual dan ruang."},
+{q:"Contoh karier yang cocok dengan kecerdasan logis-matematis adalah… 💻",a:"Programmer atau insinyur",w:["Penari","Pemusik","Pelukis"],e:"Pekerjaan ini banyak menggunakan penalaran dan logika."},
+{q:"Kecerdasan intrapersonal adalah kemampuan… 🪞",a:"Mengenali dan memahami diri sendiri",w:["Memahami orang lain saja","Bergerak dengan lincah","Menciptakan irama"],e:"Orang intrapersonal sadar akan perasaan, kekuatan, dan tujuan dirinya."},
+{q:"Langkah tepat setelah mengetahui kecerdasan menonjolmu adalah… 🧭",a:"Menghubungkannya dengan minat dan pilihan karier",w:["Mengabaikan hasilnya","Merasa kecerdasan lain tidak berguna","Memilih karier hanya karena disuruh orang lain"],e:"Mengaitkan hasil dengan minat membantu menentukan arah karier."},
+{q:"Tujuan mapping minat bakat adalah… 🎯",a:"Mengenali potensi diri untuk menentukan arah karier",w:["Melabeli siapa yang paling bodoh","Menentukan siapa yang pasti sukses","Membandingkan diri dengan teman"],e:"Pemetaan ini membantu mengenali potensi, bukan menghakimi."}
+].map((x,index)=>({
+ idSoal:"quiz12_pg_"+(index+1),
+ r:2,q:x.q,o:null,a:x.a,w:x.w,e:x.e
+}));
+
+const ALL=[...MF,...TB];
+const $=id=>document.getElementById(id);
+const show=id=>["login","welcome","game","end"].forEach(k=>$(k).classList.toggle("hide",k!==id));
+const shuffle=array=>array.map(v=>({sort:Math.random(),value:v})).sort((a,b)=>a.sort-b.sort).map(x=>x.value);
+
+let bkindStudent=null;
+let i=0,pts=0,combo=0,best=0,right=0,locked=false;
+let startedAt=null,finishedAt=null;
+let answerRecords=[];
+let saveStarted=false;
+
+function mapAuthError(error){
+ const code=error?.code||"";
+ if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(code)) return "Email atau password tidak sesuai.";
+ if(code==="auth/invalid-email") return "Format email tidak valid.";
+ if(code==="auth/too-many-requests") return "Terlalu banyak percobaan login. Coba lagi nanti.";
+ if(code==="auth/network-request-failed") return "Koneksi internet bermasalah. Silakan coba lagi.";
+ return error?.message||"Login gagal. Silakan coba lagi.";
+}
+
+async function login(event){
+ event.preventDefault();
+ $("loginError").textContent="";
+ $("loginBtn").disabled=true;
+ $("loginBtn").textContent="Memeriksa akun...";
+ try{
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  const credential=await signInWithEmailAndPassword(auth,email,password);
+  const user=credential.user;
+  const profileSnap=await getDoc(doc(db,"users",user.uid));
+
+  if(!profileSnap.exists()) throw new Error("Profil siswa belum terdaftar. Hubungi Guru BK.");
+
+  const profile=profileSnap.data();
+  if(profile.role!=="siswa") throw new Error("Akun ini bukan akun siswa.");
+  if(profile.status==="nonaktif") throw new Error("Akun siswa sedang tidak aktif. Hubungi Guru BK.");
+  if(typeof profile.fullName!=="string"||!profile.fullName.trim()||
+     typeof profile.className!=="string"||!profile.className.trim()){
+   throw new Error("Data nama atau kelas belum lengkap. Hubungi Guru BK.");
+  }
+
+  bkindStudent={
+   uid:user.uid,
+   email:user.email||email,
+   fullName:profile.fullName.trim(),
+   className:profile.className.trim()
+  };
+
+  $("studentName").textContent=bkindStudent.fullName;
+  $("studentInfo").textContent=bkindStudent.fullName+" • "+bkindStudent.className;
+  $("gameStudent").textContent=bkindStudent.fullName+" • "+bkindStudent.className;
+  $("endStudent").textContent=bkindStudent.fullName+" • "+bkindStudent.className;
+  $("loginForm").reset();
+  show("welcome");
+  window.scrollTo(0,0);
+ }catch(error){
+  $("loginError").textContent=mapAuthError(error);
+  if(auth.currentUser){
+   try{await signOut(auth)}catch(e){console.error(e)}
+  }
+ }finally{
+  $("loginBtn").disabled=false;
+  $("loginBtn").textContent="Login 🔐";
+ }
+}
+
+async function logout(){
+ try{
+  await signOut(auth);
+  bkindStudent=null;
+  answerRecords=[];
+  show("login");
+  $("loginError").textContent="";
+  $("password").value="";
+  window.scrollTo(0,0);
+ }catch(error){
+  alert("Logout gagal. Periksa koneksi internet lalu coba lagi.");
+  console.error(error);
+ }
+}
+
+function begin(){
+ if(!bkindStudent){show("login");return}
+ i=0;pts=0;combo=0;best=0;right=0;
+ answerRecords=[];
+ startedAt=Date.now();
+ finishedAt=null;
+ saveStarted=false;
+ show("game");
+ load();
+ window.scrollTo(0,0);
+}
+
+function load(){
+ const d=ALL[i];
+ locked=false;
+ $("rd").textContent=d.r===1?"Ronde 1: Mitos atau Fakta":"Ronde 2: Pilihan Ganda";
+ $("no").textContent=(i+1)+"/"+ALL.length;
+ $("cb").textContent="🔥 "+combo;
+ $("pts").textContent="⭐ "+pts;
+ $("bar").style.width=(i/ALL.length*100)+"%";
+ $("q").textContent=d.q;
+ $("fb").textContent="";
+ $("next").classList.add("hide");
+
+ const options=$("opts");
+ options.innerHTML="";
+ const list=d.fixed
+  ?d.o.map((t,k)=>({t,ok:k===d.a}))
+  :shuffle([d.a,...d.w]).map(t=>({t,ok:t===d.a}));
+
+ list.forEach(option=>{
+  const button=document.createElement("button");
+  button.className="opt"+(d.fixed?" mf":"");
+  button.textContent=option.t;
+  button.dataset.ok=option.ok?"1":"";
+  button.onclick=()=>pick(button,option.ok,option.t);
+  options.appendChild(button);
+ });
+}
+
+function pick(button,ok,selectedAnswer){
+ if(locked)return;
+ locked=true;
+ const d=ALL[i];
+ let pointsEarned=0;
+
+ document.querySelectorAll(".opt").forEach(option=>{
+  option.disabled=true;
+  if(option.dataset.ok)option.classList.add("ok");
+ });
+
+ if(ok){
+  right++;
+  combo++;
+  best=Math.max(best,combo);
+  pointsEarned=10+(combo-1)*5;
+  pts+=pointsEarned;
+  $("fb").textContent="🎉 Benar! +"+pointsEarned+" poin. "+d.e;
+ }else{
+  button.classList.add("bad");
+  combo=0;
+  $("fb").textContent="😅 Belum tepat. "+d.e;
+ }
+
+ answerRecords.push({
+  nomorSoal:i+1,
+  idSoal:d.idSoal,
+  ronde:d.r===1?"Mitos atau Fakta":"Pilihan Ganda",
+  pertanyaan:d.q,
+  jawabanSiswa:selectedAnswer,
+  jawabanBenar:d.fixed?d.o[d.a]:d.a,
+  benar:ok,
+  poinDiperoleh:pointsEarned,
+  feedback:d.e
+ });
+
+ $("cb").textContent="🔥 "+combo;
+ $("pts").textContent="⭐ "+pts;
+ $("next").textContent=i===ALL.length-1?"Lihat Hasil 🏆":"Lanjut ➡️";
+ $("next").classList.remove("hide");
+}
+
+function renderRecap(){
+ const container=$("recapContainer");
+ container.innerHTML="<h2>📋 Rekap Jawabanmu</h2><p class='muted'>Berikut adalah detail jawaban dari seluruh soal yang telah kamu kerjakan.</p>";
+
+ answerRecords.forEach(record=>{
+  const item=document.createElement("div");
+  item.className="recap";
+
+  const heading=document.createElement("h3");
+  heading.textContent="Soal "+record.nomorSoal+" — "+record.ronde;
+
+  const question=document.createElement("p");
+  question.textContent=record.pertanyaan;
+
+  const studentAnswer=document.createElement("p");
+  studentAnswer.textContent="Jawabanmu: "+record.jawabanSiswa;
+
+  const correctAnswer=document.createElement("p");
+  correctAnswer.textContent="Jawaban benar: "+record.jawabanBenar;
+
+  const result=document.createElement("p");
+  result.className="status "+(record.benar?"correct":"incorrect");
+  result.textContent=record.benar?"✓ Benar":"✗ Belum tepat";
+
+  const points=document.createElement("p");
+  points.textContent="Poin diperoleh: "+record.poinDiperoleh;
+
+  const explanation=document.createElement("p");
+  explanation.textContent="Penjelasan: "+record.feedback;
+
+  item.append(heading,question,studentAnswer,correctAnswer,result,points,explanation);
+  container.appendChild(item);
+ });
+}
+
+async function saveResult(){
+ if(saveStarted)return;
+ saveStarted=true;
+ $("saveStatus").textContent="Menyimpan hasil kuis ke database...";
+ try{
+  const percentage=Math.round((right/ALL.length)*100);
+  const duration=Math.max(0,Math.floor((finishedAt-startedAt)/1000));
+
+  const resultData={
+   siswaUid:bkindStudent.uid,
+   namaSiswa:bkindStudent.fullName,
+   kelasSiswa:bkindStudent.className,
+   namaLayanan:"Kuis Seru: Kecerdasan Superku!",
+   materi:"Kecerdasan Majemuk, Kecerdasan Linguistik, Logis-Matematis, Spasial, Musikal, Kinestetik, Interpersonal, Intrapersonal, Naturalis, Minat Bakat, dan Arah Karier",
+   quizId:"quiz_12_kecerdasan_superku",
+   skor:pts,
+   totalSoal:ALL.length,
+   jawabanBenar:right,
+   jawabanSalah:ALL.length-right,
+   persentase:percentage,
+   comboTerbaik:best,
+   durasiDetik:duration,
+   jawabanPerSoal:answerRecords,
+   selesaiPada:serverTimestamp(),
+   sumber:"bkind_quiz_12"
+  };
+
+  await addDoc(collection(db,"hasil_quiz_12"),resultData);
+  $("saveStatus").textContent="✓ Hasil kuis berhasil disimpan. Guru BK dapat melihat hasil dan detail jawabanmu.";
+  $("saveStatus").className="fb status correct";
+ }catch(error){
+  console.error("Gagal menyimpan hasil Quiz 12:",error);
+  $("saveStatus").textContent="Hasil kuis belum berhasil disimpan. Periksa koneksi internet atau hubungi Guru BK. Kamu tetap dapat melihat rekap jawaban di bawah.";
+  $("saveStatus").className="fb status incorrect";
+ }
+}
+
+function fin(){
+ finishedAt=Date.now();
+ const percentage=right/ALL.length;
+ let emoji,title,message;
+
+ if(percentage>=.8){
+  emoji="🏆";
+  title="Master Kecerdasan Superku!";
+  message="Keren! Kamu memahami kecerdasan majemuk dengan sangat baik. Terus kenali dan asah potensi dirimu ya!";
+ }else if(percentage>=.5){
+  emoji="🌟";
+  title="Remaja Cerdas!";
+  message="Bagus! Kamu sudah mulai mengenali berbagai jenis kecerdasan. Terus eksplorasi minat dan bakatmu!";
+ }else{
+  emoji="🌱";
+  title="Si Tunas Belajar";
+  message="Tidak apa-apa! Setiap orang punya proses belajar masing-masing. Yuk, pelajari kembali materi dan coba lagi!";
+ }
+
+ $("em").textContent=emoji;
+ $("tt").textContent=title;
+ $("sc").textContent="Benar "+right+" dari "+ALL.length+
+  " • Skor "+pts+" • "+Math.round(percentage*100)+
+  "% • Combo terbaik "+best+" 🔥";
+ $("ms").textContent=message;
+ $("bar").style.width="100%";
+ renderRecap();
+ show("end");
+ window.scrollTo(0,0);
+ saveResult();
+}
+
+$("loginForm").addEventListener("submit",login);
+$("go").addEventListener("click",begin);
+$("again").addEventListener("click",begin);
+$("next").addEventListener("click",()=>{
+ i++;
+ if(i<ALL.length)load();
+ else fin();
+});
+$("logoutWelcome").addEventListener("click",logout);
+$("logoutGame").addEventListener("click",logout);
+$("logoutEnd").addEventListener("click",logout);
+</script>
+</body>
+</html>
